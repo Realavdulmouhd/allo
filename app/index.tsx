@@ -1,5 +1,5 @@
 import { Link, Stack } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import { useT } from '@/i18n';
 import { Pressable, View } from 'react-native';
 
 import { LanguagePicker } from '@/components/LanguagePicker';
@@ -8,7 +8,7 @@ import { Text } from '@/components/Text';
 import { radius, space, useTheme } from '@/theme';
 
 export default function Home() {
-  const { t } = useTranslation();
+  const { t } = useT();
   const { colors } = useTheme();
 
   return (

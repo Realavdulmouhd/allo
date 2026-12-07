@@ -1,5 +1,6 @@
+import { useSyncExternalStore } from 'react';
 import { Platform } from 'react-native';
-import { create } from 'zustand';
+import { createStore } from 'zustand/vanilla';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { detectLanguage, type Language } from '@/i18n/languages';
@@ -8,45 +9,43 @@ import { kvStorage } from './storage';
 
 export type ThemeChoice = ThemeName | 'system';
 
-type SettingsState = {
+export type SettingsState = {
   language: Language;
   theme: ThemeChoice;
   setLanguage: (language: Language) => void;
   setTheme: (theme: ThemeChoice) => void;
 };
 
-const STORAGE_KEY = 'allo.settings';
-
-// Web pages are rendered ahead of time in Arabic. The first client render
-// must match that HTML exactly, so on the web saved settings load only after
-// hydration. Screens call hydrateWebSettings from an effect, which React runs
-// only after that screen's server HTML has been hydrated.
-const isWeb = Platform.OS === 'web';
-
-export const useSettings = create<SettingsState>()(
+export const settingsStore = createStore<SettingsState>()(
   persist(
     (set) => ({
-      language: isWeb ? 'ar' : detectLanguage(),
+      language: detectLanguage(),
       theme: 'system',
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
     }),
     {
-      name: STORAGE_KEY,
+      name: 'allo.settings',
       version: 1,
       storage: createJSONStorage(() => kvStorage),
       partialize: ({ language, theme }) => ({ language, theme }),
-      skipHydration: isWeb,
     },
   ),
 );
 
-let webHydrationStarted = false;
+// Web pages are prerendered with these values. React uses them while it
+// hydrates, then re-renders with the saved settings, so the first client
+// render always matches the HTML.
+const prerenderState: SettingsState = {
+  ...settingsStore.getState(),
+  language: 'ar',
+  theme: 'system',
+};
 
-export async function hydrateWebSettings() {
-  if (!isWeb || webHydrationStarted) return;
-  webHydrationStarted = true;
-  const firstVisit = kvStorage.getItem(STORAGE_KEY) === null;
-  await useSettings.persist.rehydrate();
-  if (firstVisit) useSettings.getState().setLanguage(detectLanguage());
+export function useSettings<T>(selector: (state: SettingsState) => T): T {
+  return useSyncExternalStore(
+    settingsStore.subscribe,
+    () => selector(settingsStore.getState()),
+    () => selector(Platform.OS === 'web' ? prerenderState : settingsStore.getState()),
+  );
 }

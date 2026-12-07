@@ -1,32 +1,32 @@
-import { createInstance } from 'i18next';
-import { initReactI18next } from 'react-i18next';
+import { createInstance, type TFunction } from 'i18next';
+import { useMemo } from 'react';
 
+import { settingsStore, useSettings } from '@/lib/settings';
 import ar from './locales/ar.json';
 import en from './locales/en.json';
 import ha from './locales/ha.json';
 import type { Language } from './languages';
 
-export const resources = {
-  ar: { translation: ar },
-  en: { translation: en },
-  ha: { translation: ha },
-};
-
 const i18n = createInstance();
 
-export function initI18n(lng: Language) {
-  if (i18n.isInitialized) {
-    if (i18n.language !== lng) void i18n.changeLanguage(lng);
-    return i18n;
-  }
-  void i18n.use(initReactI18next).init({
-    resources,
-    lng,
-    fallbackLng: 'en',
-    initAsync: false,
-    interpolation: { escapeValue: false },
-  });
-  return i18n;
+void i18n.init({
+  resources: { ar: { translation: ar }, en: { translation: en }, ha: { translation: ha } },
+  lng: settingsStore.getState().language,
+  fallbackLng: 'en',
+  initAsync: false,
+  interpolation: { escapeValue: false },
+});
+
+settingsStore.subscribe((state, prev) => {
+  if (state.language !== prev.language) void i18n.changeLanguage(state.language);
+});
+
+// Components translate with the language they render, not the global one,
+// so a web page hydrates in the language it was prerendered in.
+export function useT(): { t: TFunction; language: Language } {
+  const language = useSettings((s) => s.language);
+  const t = useMemo(() => i18n.getFixedT(language), [language]);
+  return { t, language };
 }
 
 export default i18n;

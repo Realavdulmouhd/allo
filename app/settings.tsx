@@ -1,5 +1,5 @@
 import { Stack } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import { useT } from '@/i18n';
 import { View } from 'react-native';
 
 import { Chip } from '@/components/Chip';
@@ -12,7 +12,7 @@ import { space } from '@/theme';
 const THEME_CHOICES: ThemeChoice[] = ['system', 'light', 'sepia', 'dark', 'black'];
 
 export default function Settings() {
-  const { t } = useTranslation();
+  const { t } = useT();
   const theme = useSettings((s) => s.theme);
   const setTheme = useSettings((s) => s.setTheme);
 

@@ -1,4 +1,4 @@
-import { useTranslation } from 'react-i18next';
+import { useT } from '@/i18n';
 import { View } from 'react-native';
 
 import { LANGUAGE_NAMES, LANGUAGES } from '@/i18n/languages';
@@ -7,7 +7,7 @@ import { space } from '@/theme';
 import { Chip } from './Chip';
 
 export function LanguagePicker() {
-  const { t } = useTranslation();
+  const { t } = useT();
   const language = useSettings((s) => s.language);
   const setLanguage = useSettings((s) => s.setLanguage);
   return (
