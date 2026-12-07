@@ -1,0 +1,28 @@
+{
+  "app": {
+    "tagline": "Your allo, in your pocket."
+  },
+  "home": {
+    "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher."
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open settings",
+    "language": "Language",
+    "theme": "Page colour"
+  },
+  "theme": {
+    "system": "Automatic",
+    "light": "Light",
+    "paper": "Paper",
+    "dark": "Dark",
+    "black": "True black"
+  },
+  "restart": {
+    "title": "Restart Allo?",
+    "toRtl": "Allo will restart to switch to right-to-left.",
+    "toLtr": "Allo will restart to switch to left-to-right.",
+    "confirm": "Restart",
+    "cancel": "Cancel"
+  }
+}

@@ -1,0 +1,56 @@
+name: eas-update
+
+# Publishes each merge to main as an over-the-air update for preview builds.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: eas-update
+  cancel-in-progress: true
+
+env:
+  EXPO_NO_TELEMETRY: 1
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check Expo token
+        id: token
+        env:
+          TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "EXPO_TOKEN is not set yet; skipping."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.token.outputs.ready == 'true'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - if: steps.token.outputs.ready == 'true'
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - if: steps.token.outputs.ready == 'true'
+        uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - if: steps.token.outputs.ready == 'true'
+        run: npm ci
+      - if: steps.token.outputs.ready == 'true'
+        name: Publish update
+        env:
+          APP_VARIANT: preview
+          # Passed through env, never interpolated into the script, so a
+          # crafted commit message cannot inject shell commands.
+          MESSAGE: ${{ github.event.head_commit.message || 'manual update' }}
+        run: eas update --channel preview --message "$MESSAGE" --non-interactive

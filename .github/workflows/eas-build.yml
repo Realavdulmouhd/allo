@@ -1,0 +1,59 @@
+name: eas-build
+
+# Builds run on Expo's servers. This workflow only starts them, so the
+# Expo token never has to leave GitHub Secrets.
+on:
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: Build profile
+        type: choice
+        options: [preview, development, production]
+        default: preview
+      platform:
+        description: Platform
+        type: choice
+        options: [android, ios, all]
+        default: android
+  push:
+    branches: [main]
+    paths:
+      - package-lock.json
+      - app.config.ts
+      - eas.json
+      - plugins/**
+
+permissions:
+  contents: read
+
+env:
+  EXPO_NO_TELEMETRY: 1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check Expo token
+        env:
+          TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::EXPO_TOKEN is not set. See docs/setup-checklist.md."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+      - uses: expo/expo-github-action@5273c2136bd09c2a341fe3340d3e767ce5a13015 # v9
+        with:
+          eas-version: latest
+          token: ${{ secrets.EXPO_TOKEN }}
+      - run: npm ci
+      - name: Start build
+        env:
+          PROFILE: ${{ inputs.profile || 'preview' }}
+          PLATFORM: ${{ inputs.platform || 'android' }}
+        run: eas build --profile "$PROFILE" --platform "$PLATFORM" --non-interactive --no-wait
