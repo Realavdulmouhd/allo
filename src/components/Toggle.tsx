@@ -14,7 +14,7 @@ export function Toggle({ value, onChange, label }: Props) {
     <Pressable
       accessibilityRole="switch"
       accessibilityLabel={label}
-      accessibilityState={{ checked: value }}
+      aria-checked={value}
       hitSlop={8}
       onPress={() => {
         tick();

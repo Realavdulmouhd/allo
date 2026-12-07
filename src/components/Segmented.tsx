@@ -70,7 +70,7 @@ function Segment({
   return (
     <Pressable
       accessibilityRole="tab"
-      accessibilityState={{ selected }}
+      aria-selected={selected}
       onPress={onPress}
       style={{
         flex: 1,

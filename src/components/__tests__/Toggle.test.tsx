@@ -10,7 +10,7 @@ it('flips and reports its state', async () => {
   const onChange = jest.fn();
   await render(<Toggle label="Touch feedback" value={false} onChange={onChange} />);
   const sw = screen.getByRole('switch', { name: 'Touch feedback' });
-  expect(sw.props.accessibilityState).toEqual({ checked: false });
+  expect(sw).not.toBeChecked();
   await fireEvent.press(sw);
   expect(onChange).toHaveBeenCalledWith(true);
 });

@@ -92,7 +92,7 @@ function Tab({ label, icon, focused, onPress, testID }: TabProps) {
     <Pressable
       testID={testID}
       accessibilityRole="tab"
-      accessibilityState={{ selected: focused }}
+      aria-selected={focused}
       accessibilityLabel={label}
       onPress={onPress}
       style={{ flex: 1, alignItems: 'center', gap: 2, minHeight: 52, justifyContent: 'center' }}
