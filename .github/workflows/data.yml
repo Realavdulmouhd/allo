@@ -1,0 +1,91 @@
+name: data
+
+# Builds quran.db and the page font pack from the QUL files attached to a
+# release, checks them, and uploads them as an artifact. It never publishes:
+# the owner downloads the artifact and attaches it to the data release.
+on:
+  workflow_dispatch:
+    inputs:
+      sources:
+        description: Release tag that holds the QUL source files
+        default: qul-sources-v1
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install fonttools==4.60.1 brotli==1.2.0
+
+      - name: Unit tests
+        run: python -m unittest discover -s tools/data/tests
+
+      - name: Download the QUL sources
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCES: ${{ inputs.sources }}
+        run: |
+          gh release download "$SOURCES" --dir sources
+          ls -la sources
+
+      - name: Unpack the page fonts
+        run: |
+          mkdir -p fonts
+          for z in sources/*.zip; do unzip -q -o "$z" -d fonts-raw; done
+          find fonts-raw -iname 'p*.ttf' -exec cp {} fonts/ \;
+          echo "page fonts: $(ls fonts | wc -l)"
+          test "$(ls fonts/p*.ttf | wc -l)" -eq 604
+
+      - name: Download Tanzil Uthmani for the cross-check
+        run: |
+          curl -fsSL -o sources/tanzil-uthmani.txt \
+            'https://tanzil.net/pub/download/index.php?marks=true&sajdah=true&rub=true&alif=true&quranType=uthmani&outType=txt-2&agree=true'
+          grep -c '|' sources/tanzil-uthmani.txt
+
+      - name: Build
+        run: |
+          mkdir -p out
+          python tools/data/build.py sources out/quran.db
+
+      - name: Integrity checks
+        run: python tools/data/check.py out/quran.db sources/tanzil-uthmani.txt fonts
+
+      - name: Package
+        run: |
+          mkdir -p out/bundled out/pack
+          for p in $(seq 1 21) $(seq 582 604); do cp fonts/p$p.ttf out/bundled/; done
+          for p in $(seq 22 581); do cp fonts/p$p.ttf out/pack/; done
+          (cd out/bundled && zip -q -9 ../fonts-bundled.zip *.ttf)
+          (cd out/pack && zip -q -9 ../fonts-pack.zip *.ttf)
+          cp sources/surah-names.ttf out/ 2>/dev/null || true
+          cd out
+          sha256sum quran.db fonts-bundled.zip fonts-pack.zip $(ls surah-names.ttf 2>/dev/null) > SHA256SUMS
+          python - <<'PY'
+          import sqlite3
+          db = sqlite3.connect('quran.db')
+          with open('checksums.txt', 'w') as f:
+              for surah, sha in db.execute('SELECT surah, sha256 FROM checksums ORDER BY surah'):
+                  f.write(f'{surah} {sha}\n')
+          PY
+          ls -la
+          cat SHA256SUMS
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: data-v1
+          path: |
+            out/quran.db
+            out/fonts-bundled.zip
+            out/fonts-pack.zip
+            out/surah-names.ttf
+            out/SHA256SUMS
+            out/checksums.txt
+          if-no-files-found: error
