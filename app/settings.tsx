@@ -25,9 +25,6 @@ export default function Settings() {
           {t('settings.language')}
         </Text>
         <LanguagePicker />
-        <Text tone="muted" variant="caption">
-          {t('settings.restartNote')}
-        </Text>
       </View>
 
       <View style={{ gap: space.md }}>

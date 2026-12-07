@@ -11,8 +11,8 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
-import { applyDirection } from '@/i18n/direction';
-import { useSettings } from '@/lib/settings';
+import { applyDocumentDirection, matchDirectionOnLaunch } from '@/i18n/direction';
+import { settingsStore, useSettings } from '@/lib/settings';
 import { useTheme } from '@/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -30,7 +30,11 @@ export default function RootLayout() {
   });
 
   useEffect(() => {
-    applyDirection(language);
+    matchDirectionOnLaunch(settingsStore.getState().language);
+  }, []);
+
+  useEffect(() => {
+    applyDocumentDirection(language);
   }, [language]);
 
   useEffect(() => {

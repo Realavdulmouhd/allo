@@ -3,16 +3,13 @@
     "tagline": "Allonku, a aljihunku."
   },
   "home": {
-    "startReading": "Fara karatu",
-    "readerSoon": "Karatun Mushaf yana zuwa a sabuntawa ta gaba.",
     "practiceNote": "Allo taimako ne na yin bita, ba malami ba. Ku ci gaba da koyo wurin ƙwararren malami."
   },
   "settings": {
     "title": "Saituna",
     "open": "Buɗe saituna",
     "language": "Harshe",
-    "theme": "Launin shafi",
-    "restartNote": "Manhajar za ta sake buɗewa don sauya alƙiblar rubutu."
+    "theme": "Launin shafi"
   },
   "theme": {
     "system": "Na atomatik",
@@ -20,5 +17,12 @@
     "paper": "Takarda",
     "dark": "Duhu",
     "black": "Baƙi ƙirin"
+  },
+  "restart": {
+    "title": "A sake buɗe Allo?",
+    "toRtl": "Allo zai sake buɗewa domin rubutu ya fara daga dama zuwa hagu.",
+    "toLtr": "Allo zai sake buɗewa domin rubutu ya fara daga hagu zuwa dama.",
+    "confirm": "Sake buɗewa",
+    "cancel": "Soke"
   }
 }

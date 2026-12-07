@@ -3,20 +3,27 @@ import * as Updates from 'expo-updates';
 
 import { isRTL, type Language } from './languages';
 
-// React Native fixes layout direction when the JS bundle starts, so a change
-// between LTR and RTL only takes effect after a reload. Returns true when a
-// reload was triggered.
-export async function applyDirection(lang: Language): Promise<boolean> {
+// React Native fixes layout direction when the app starts, so moving
+// between an RTL and an LTR language needs a restart.
+export function needsRestart(from: Language, to: Language): boolean {
+  return isRTL(from) !== isRTL(to);
+}
+
+export async function restartInDirectionOf(lang: Language): Promise<void> {
   const rtl = isRTL(lang);
-  if (I18nManager.isRTL === rtl) return false;
   I18nManager.allowRTL(rtl);
   I18nManager.forceRTL(rtl);
   try {
     await Updates.reloadAsync();
   } catch {
-    // Development builds without expo-updates enabled cannot reload this way.
     const { DevSettings } = await import('react-native');
     DevSettings.reload();
   }
-  return true;
 }
+
+// Corrects a mismatch left by an OS-level language change.
+export function matchDirectionOnLaunch(lang: Language): void {
+  if (I18nManager.isRTL !== isRTL(lang)) void restartInDirectionOf(lang);
+}
+
+export function applyDocumentDirection(_lang: Language): void {}
