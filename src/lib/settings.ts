@@ -20,6 +20,8 @@ type Saved = {
   grain: boolean;
   reciter: ReciterId;
   onboarded: boolean;
+  // Last page opened in the Mushaf; null until the reader opens one.
+  lastPage: number | null;
 };
 
 export type SettingsState = Saved & {
@@ -38,6 +40,7 @@ export const settingsStore = createStore<SettingsState>()(
       grain: true,
       reciter: DEFAULT_RECITER,
       onboarded: false,
+      lastPage: null,
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
       set: (patch) => set(patch),
@@ -46,7 +49,7 @@ export const settingsStore = createStore<SettingsState>()(
       name: 'allo.settings',
       version: 1,
       storage: createJSONStorage(() => kvStorage),
-      partialize: ({ language, theme, arabicDigits, haptics, grain, reciter, onboarded }) => ({
+      partialize: ({
         language,
         theme,
         arabicDigits,
@@ -54,6 +57,16 @@ export const settingsStore = createStore<SettingsState>()(
         grain,
         reciter,
         onboarded,
+        lastPage,
+      }) => ({
+        language,
+        theme,
+        arabicDigits,
+        haptics,
+        grain,
+        reciter,
+        onboarded,
+        lastPage,
       }),
     },
   ),
@@ -71,6 +84,7 @@ const prerenderState: SettingsState = {
   // The home page is what gets prerendered; first-time visitors move on to
   // onboarding once the page is live.
   onboarded: true,
+  lastPage: null,
 };
 
 export function useSettings<T>(selector: (state: SettingsState) => T): T {
