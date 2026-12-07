@@ -1,6 +1,10 @@
 # Data sources
 
-`data.yml` builds `quran.db` from files the owner downloads from the Quranic Universal Library (QUL, https://qul.tarteel.ai) while signed in, and attaches to a release named `qul-sources-v1`. QUL downloads need a free account; the workflow never signs in or works around that.
+`data.yml` builds `quran.db` from files the owner downloads from the Quranic Universal Library (QUL, https://qul.tarteel.ai) while signed in, and attaches to a **draft** release named `qul-sources-v1`. QUL downloads need a free account; the workflow never signs in or works around that.
+
+`qul-sources-v1` stays a draft and is never published. QUL lists its licence as not yet confirmed, and a published release would redistribute the files to anyone. Only people and tokens with push access can see a draft, which is why `data.yml` asks for `contents: write`.
+
+The built files (`quran.db` and the page fonts) go to the `data-v1` release, which the app downloads. It is a normal release, published only after QUL confirms in writing that a free app may package their data.
 
 | File name in the release                  | QUL resource                                            | Used for                             |
 | ----------------------------------------- | ------------------------------------------------------- | ------------------------------------ |

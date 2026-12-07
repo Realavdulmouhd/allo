@@ -61,9 +61,7 @@
   "groups": {
     "reading": "Karatu",
     "audio": "Sauti",
-    "recitation": "Tilawa",
-    "language": "Harshe",
-    "about": "Game da Allo"
+    "recitation": "Tilawa"
   },
   "rows": {
     "theme": "Salo",

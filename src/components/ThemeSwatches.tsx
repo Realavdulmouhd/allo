@@ -48,7 +48,7 @@ function Swatch({ choice, label, selected, onPress }: SwatchProps) {
     <Pressable
       testID={`theme-${choice}`}
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      aria-selected={selected}
       accessibilityLabel={label}
       onPress={onPress}
       style={({ pressed }) => ({

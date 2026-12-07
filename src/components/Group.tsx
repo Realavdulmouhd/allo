@@ -4,19 +4,23 @@ import { View } from 'react-native';
 import { radius, space, useTheme } from '@/theme';
 import { Text } from './Text';
 
-export function Group({ title, children }: { title: string; children: ReactNode }) {
+// A titled group of rows. Leave the title out when it would only repeat the
+// label of the row below it or the screen title above it.
+export function Group({ title, children }: { title?: string; children: ReactNode }) {
   const { colors } = useTheme();
   const rows = Children.toArray(children);
   return (
     <View style={{ gap: space.sm }}>
-      <Text
-        variant="caption"
-        tone="muted"
-        accessibilityRole="header"
-        style={{ paddingHorizontal: space.md }}
-      >
-        {title}
-      </Text>
+      {title ? (
+        <Text
+          variant="caption"
+          tone="muted"
+          accessibilityRole="header"
+          style={{ paddingHorizontal: space.md }}
+        >
+          {title}
+        </Text>
+      ) : null}
       <View
         style={{
           backgroundColor: colors.surface,

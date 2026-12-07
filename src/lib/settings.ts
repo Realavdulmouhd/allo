@@ -30,17 +30,22 @@ export type SettingsState = Saved & {
   set: (patch: Partial<Saved>) => void;
 };
 
+const defaults: Saved = {
+  language: 'ar',
+  theme: 'system',
+  arabicDigits: true,
+  haptics: true,
+  grain: true,
+  reciter: DEFAULT_RECITER,
+  onboarded: false,
+  lastPage: null,
+};
+
 export const settingsStore = createStore<SettingsState>()(
   persist(
     (set) => ({
+      ...defaults,
       language: detectLanguage(),
-      theme: 'system',
-      arabicDigits: true,
-      haptics: true,
-      grain: true,
-      reciter: DEFAULT_RECITER,
-      onboarded: false,
-      lastPage: null,
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
       set: (patch) => set(patch),
@@ -74,17 +79,15 @@ export const settingsStore = createStore<SettingsState>()(
 
 // Web pages are prerendered with these values. React uses them while it
 // hydrates, then re-renders with the saved settings, so the first client
-// render always matches the HTML.
-const prerenderState: SettingsState = {
+// render always matches the HTML. They come from the defaults, never from
+// the store: on the web the store has already read the saved settings by the
+// time this module runs.
+export const prerenderState: SettingsState = {
   ...settingsStore.getState(),
-  language: 'ar',
-  theme: 'system',
-  arabicDigits: true,
-  grain: true,
+  ...defaults,
   // The home page is what gets prerendered; first-time visitors move on to
   // onboarding once the page is live.
   onboarded: true,
-  lastPage: null,
 };
 
 export function useSettings<T>(selector: (state: SettingsState) => T): T {

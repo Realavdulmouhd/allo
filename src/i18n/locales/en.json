@@ -61,9 +61,7 @@
   "groups": {
     "reading": "Reading",
     "audio": "Audio",
-    "recitation": "Recitation",
-    "language": "Language",
-    "about": "About"
+    "recitation": "Recitation"
   },
   "rows": {
     "theme": "Look",

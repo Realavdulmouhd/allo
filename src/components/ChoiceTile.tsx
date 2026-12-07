@@ -21,7 +21,7 @@ export function ChoiceTile({ selected, onPress, label, lang, children, testID }:
     <Pressable
       testID={testID}
       accessibilityRole="radio"
-      accessibilityState={{ selected }}
+      aria-selected={selected}
       accessibilityLabel={label}
       accessibilityLanguage={lang}
       onPress={() => {

@@ -25,9 +25,8 @@ function props(index: number, navigateToTab = jest.fn()) {
 it('lists the four sections in order, the first at the start side', async () => {
   await render(<TabBar {...props(0)} />);
   expect(screen.getAllByRole('tab').map((t) => t.props.accessibilityLabel)).toEqual(titles);
-  expect(screen.getByRole('tab', { name: 'Mushaf' }).props.accessibilityState).toEqual({
-    selected: true,
-  });
+  expect(screen.getByRole('tab', { name: 'Mushaf' })).toBeSelected();
+  expect(screen.getByRole('tab', { name: 'Hifz' })).not.toBeSelected();
 });
 
 it('moves to a tab when pressed', async () => {

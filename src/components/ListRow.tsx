@@ -6,7 +6,10 @@ import { Icon, type IconName } from './Icon';
 import { Text } from './Text';
 import { Toggle } from './Toggle';
 
-type Base = { icon: IconName; label: string; testID?: string };
+// A glyph stands in for an icon where no symbol fits, such as ١٢٣ for
+// Arabic-Indic digits.
+type RowIcon = IconName | { glyph: string };
+type Base = { icon: RowIcon; label: string; testID?: string };
 type Props = Base &
   (
     | { value?: string; onPress: () => void }
@@ -29,7 +32,18 @@ export function ListRow(props: Props) {
         minHeight: touchTarget + space.sm,
       }}
     >
-      <Icon name={props.icon} size={22} color={colors.accent} />
+      {typeof props.icon === 'string' ? (
+        <Icon name={props.icon} size={22} color={colors.accent} />
+      ) : (
+        <Text
+          tone="accent"
+          weight="bold"
+          maxFontSizeMultiplier={1.3}
+          style={{ minWidth: 24, textAlign: 'center' }}
+        >
+          {props.icon.glyph}
+        </Text>
+      )}
       <Text style={{ flex: 1 }}>{props.label}</Text>
       {end}
     </View>
