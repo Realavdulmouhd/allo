@@ -1,6 +1,8 @@
 import { Children, isValidElement, type ReactNode } from 'react';
 import { Text as RNText, type TextProps } from 'react-native';
 
+import { isRTL } from '@/i18n/languages';
+import { useSettings } from '@/lib/settings';
 import { fontFor, scriptOf, typeScale, useTheme, type Script, type TextVariant } from '@/theme';
 
 type Props = TextProps & {
@@ -20,7 +22,8 @@ function plainText(children: ReactNode): string {
 }
 
 // The font follows the script of the string, not the UI language: "العربية"
-// in the English language list still gets the Arabic face.
+// in the English language list still gets the Arabic face. Alignment follows
+// the UI direction, so a Latin word in an Arabic screen still starts on the right.
 export function Text({
   variant = 'body',
   weight = 'regular',
@@ -31,6 +34,7 @@ export function Text({
   ...rest
 }: Props) {
   const { colors } = useTheme();
+  const rtl = useSettings((st) => isRTL(st.language));
   const s = script ?? scriptOf(plainText(children));
   const { size, lineHeight } = typeScale[s][variant];
   const color = {
@@ -46,7 +50,13 @@ export function Text({
       {...rest}
       maxFontSizeMultiplier={2}
       style={[
-        { color, fontFamily: fontFor(s, variant, weight), fontSize: size, lineHeight },
+        {
+          color,
+          fontFamily: fontFor(s, variant, weight),
+          fontSize: size,
+          lineHeight,
+          writingDirection: rtl ? 'rtl' : 'ltr',
+        },
         style,
       ]}
     >
