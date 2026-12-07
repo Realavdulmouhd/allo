@@ -13,7 +13,9 @@ Allo's code is AGPL-3.0. Everything below keeps its own licence. Add an entry he
 
 ## Quran text and data
 
-None added yet. Planned: Tanzil Uthmani (CC BY 3.0), QUL scripts, layout and metadata (licence per resource, recorded when imported).
+Surah names, meanings, ayah counts, revelation place, page ranges and juz start pages in `src/data/index.json` come from the public Quran.com API v4 (https://api.quran.com/api/v4/chapters and /juzs). They are used for navigation only and will be replaced by the QUL database. No Quran text is bundled yet.
+
+Planned: Tanzil Uthmani (CC BY 3.0), QUL scripts, layout and metadata (licence per resource, recorded when imported).
 
 ## Models
 

@@ -1,0 +1,1062 @@
+{
+  "surahs": [
+    {
+      "id": 1,
+      "arabic": "الفاتحة",
+      "latin": "Al-Fatihah",
+      "meaning": "The Opener",
+      "place": "meccan",
+      "ayahs": 7,
+      "pages": [1, 1]
+    },
+    {
+      "id": 2,
+      "arabic": "البقرة",
+      "latin": "Al-Baqarah",
+      "meaning": "The Cow",
+      "place": "medinan",
+      "ayahs": 286,
+      "pages": [2, 49]
+    },
+    {
+      "id": 3,
+      "arabic": "آل عمران",
+      "latin": "Ali 'Imran",
+      "meaning": "Family of Imran",
+      "place": "medinan",
+      "ayahs": 200,
+      "pages": [50, 76]
+    },
+    {
+      "id": 4,
+      "arabic": "النساء",
+      "latin": "An-Nisa",
+      "meaning": "The Women",
+      "place": "medinan",
+      "ayahs": 176,
+      "pages": [77, 106]
+    },
+    {
+      "id": 5,
+      "arabic": "المائدة",
+      "latin": "Al-Ma'idah",
+      "meaning": "The Table Spread",
+      "place": "medinan",
+      "ayahs": 120,
+      "pages": [106, 127]
+    },
+    {
+      "id": 6,
+      "arabic": "الأنعام",
+      "latin": "Al-An'am",
+      "meaning": "The Cattle",
+      "place": "meccan",
+      "ayahs": 165,
+      "pages": [128, 150]
+    },
+    {
+      "id": 7,
+      "arabic": "الأعراف",
+      "latin": "Al-A'raf",
+      "meaning": "The Heights",
+      "place": "meccan",
+      "ayahs": 206,
+      "pages": [151, 176]
+    },
+    {
+      "id": 8,
+      "arabic": "الأنفال",
+      "latin": "Al-Anfal",
+      "meaning": "The Spoils of War",
+      "place": "medinan",
+      "ayahs": 75,
+      "pages": [177, 186]
+    },
+    {
+      "id": 9,
+      "arabic": "التوبة",
+      "latin": "At-Tawbah",
+      "meaning": "The Repentance",
+      "place": "medinan",
+      "ayahs": 129,
+      "pages": [187, 207]
+    },
+    {
+      "id": 10,
+      "arabic": "يونس",
+      "latin": "Yunus",
+      "meaning": "Jonah",
+      "place": "meccan",
+      "ayahs": 109,
+      "pages": [208, 221]
+    },
+    {
+      "id": 11,
+      "arabic": "هود",
+      "latin": "Hud",
+      "meaning": "Hud",
+      "place": "meccan",
+      "ayahs": 123,
+      "pages": [221, 235]
+    },
+    {
+      "id": 12,
+      "arabic": "يوسف",
+      "latin": "Yusuf",
+      "meaning": "Joseph",
+      "place": "meccan",
+      "ayahs": 111,
+      "pages": [235, 248]
+    },
+    {
+      "id": 13,
+      "arabic": "الرعد",
+      "latin": "Ar-Ra'd",
+      "meaning": "The Thunder",
+      "place": "medinan",
+      "ayahs": 43,
+      "pages": [249, 255]
+    },
+    {
+      "id": 14,
+      "arabic": "ابراهيم",
+      "latin": "Ibrahim",
+      "meaning": "Abraham",
+      "place": "meccan",
+      "ayahs": 52,
+      "pages": [255, 261]
+    },
+    {
+      "id": 15,
+      "arabic": "الحجر",
+      "latin": "Al-Hijr",
+      "meaning": "The Rocky Tract",
+      "place": "meccan",
+      "ayahs": 99,
+      "pages": [262, 267]
+    },
+    {
+      "id": 16,
+      "arabic": "النحل",
+      "latin": "An-Nahl",
+      "meaning": "The Bee",
+      "place": "meccan",
+      "ayahs": 128,
+      "pages": [267, 281]
+    },
+    {
+      "id": 17,
+      "arabic": "الإسراء",
+      "latin": "Al-Isra",
+      "meaning": "The Night Journey",
+      "place": "meccan",
+      "ayahs": 111,
+      "pages": [282, 293]
+    },
+    {
+      "id": 18,
+      "arabic": "الكهف",
+      "latin": "Al-Kahf",
+      "meaning": "The Cave",
+      "place": "meccan",
+      "ayahs": 110,
+      "pages": [293, 304]
+    },
+    {
+      "id": 19,
+      "arabic": "مريم",
+      "latin": "Maryam",
+      "meaning": "Mary",
+      "place": "meccan",
+      "ayahs": 98,
+      "pages": [305, 312]
+    },
+    {
+      "id": 20,
+      "arabic": "طه",
+      "latin": "Taha",
+      "meaning": "Ta-Ha",
+      "place": "meccan",
+      "ayahs": 135,
+      "pages": [312, 321]
+    },
+    {
+      "id": 21,
+      "arabic": "الأنبياء",
+      "latin": "Al-Anbya",
+      "meaning": "The Prophets",
+      "place": "meccan",
+      "ayahs": 112,
+      "pages": [322, 331]
+    },
+    {
+      "id": 22,
+      "arabic": "الحج",
+      "latin": "Al-Hajj",
+      "meaning": "The Pilgrimage",
+      "place": "medinan",
+      "ayahs": 78,
+      "pages": [332, 341]
+    },
+    {
+      "id": 23,
+      "arabic": "المؤمنون",
+      "latin": "Al-Mu'minun",
+      "meaning": "The Believers",
+      "place": "meccan",
+      "ayahs": 118,
+      "pages": [342, 349]
+    },
+    {
+      "id": 24,
+      "arabic": "النور",
+      "latin": "An-Nur",
+      "meaning": "The Light",
+      "place": "medinan",
+      "ayahs": 64,
+      "pages": [350, 359]
+    },
+    {
+      "id": 25,
+      "arabic": "الفرقان",
+      "latin": "Al-Furqan",
+      "meaning": "The Criterion",
+      "place": "meccan",
+      "ayahs": 77,
+      "pages": [359, 366]
+    },
+    {
+      "id": 26,
+      "arabic": "الشعراء",
+      "latin": "Ash-Shu'ara",
+      "meaning": "The Poets",
+      "place": "meccan",
+      "ayahs": 227,
+      "pages": [367, 376]
+    },
+    {
+      "id": 27,
+      "arabic": "النمل",
+      "latin": "An-Naml",
+      "meaning": "The Ant",
+      "place": "meccan",
+      "ayahs": 93,
+      "pages": [377, 385]
+    },
+    {
+      "id": 28,
+      "arabic": "القصص",
+      "latin": "Al-Qasas",
+      "meaning": "The Stories",
+      "place": "meccan",
+      "ayahs": 88,
+      "pages": [385, 396]
+    },
+    {
+      "id": 29,
+      "arabic": "العنكبوت",
+      "latin": "Al-'Ankabut",
+      "meaning": "The Spider",
+      "place": "meccan",
+      "ayahs": 69,
+      "pages": [396, 404]
+    },
+    {
+      "id": 30,
+      "arabic": "الروم",
+      "latin": "Ar-Rum",
+      "meaning": "The Romans",
+      "place": "meccan",
+      "ayahs": 60,
+      "pages": [404, 410]
+    },
+    {
+      "id": 31,
+      "arabic": "لقمان",
+      "latin": "Luqman",
+      "meaning": "Luqman",
+      "place": "meccan",
+      "ayahs": 34,
+      "pages": [411, 414]
+    },
+    {
+      "id": 32,
+      "arabic": "السجدة",
+      "latin": "As-Sajdah",
+      "meaning": "The Prostration",
+      "place": "meccan",
+      "ayahs": 30,
+      "pages": [415, 417]
+    },
+    {
+      "id": 33,
+      "arabic": "الأحزاب",
+      "latin": "Al-Ahzab",
+      "meaning": "The Combined Forces",
+      "place": "medinan",
+      "ayahs": 73,
+      "pages": [418, 427]
+    },
+    {
+      "id": 34,
+      "arabic": "سبإ",
+      "latin": "Saba",
+      "meaning": "Sheba",
+      "place": "meccan",
+      "ayahs": 54,
+      "pages": [428, 434]
+    },
+    {
+      "id": 35,
+      "arabic": "فاطر",
+      "latin": "Fatir",
+      "meaning": "Originator",
+      "place": "meccan",
+      "ayahs": 45,
+      "pages": [434, 440]
+    },
+    {
+      "id": 36,
+      "arabic": "يس",
+      "latin": "Ya-Sin",
+      "meaning": "Ya Sin",
+      "place": "meccan",
+      "ayahs": 83,
+      "pages": [440, 445]
+    },
+    {
+      "id": 37,
+      "arabic": "الصافات",
+      "latin": "As-Saffat",
+      "meaning": "Those who set the Ranks",
+      "place": "meccan",
+      "ayahs": 182,
+      "pages": [446, 452]
+    },
+    {
+      "id": 38,
+      "arabic": "ص",
+      "latin": "Sad",
+      "meaning": "The Letter \"Saad\"",
+      "place": "meccan",
+      "ayahs": 88,
+      "pages": [453, 458]
+    },
+    {
+      "id": 39,
+      "arabic": "الزمر",
+      "latin": "Az-Zumar",
+      "meaning": "The Troops",
+      "place": "meccan",
+      "ayahs": 75,
+      "pages": [458, 467]
+    },
+    {
+      "id": 40,
+      "arabic": "غافر",
+      "latin": "Ghafir",
+      "meaning": "The Forgiver",
+      "place": "meccan",
+      "ayahs": 85,
+      "pages": [467, 476]
+    },
+    {
+      "id": 41,
+      "arabic": "فصلت",
+      "latin": "Fussilat",
+      "meaning": "Explained in Detail",
+      "place": "meccan",
+      "ayahs": 54,
+      "pages": [477, 482]
+    },
+    {
+      "id": 42,
+      "arabic": "الشورى",
+      "latin": "Ash-Shuraa",
+      "meaning": "The Consultation",
+      "place": "meccan",
+      "ayahs": 53,
+      "pages": [483, 489]
+    },
+    {
+      "id": 43,
+      "arabic": "الزخرف",
+      "latin": "Az-Zukhruf",
+      "meaning": "The Ornaments of Gold",
+      "place": "meccan",
+      "ayahs": 89,
+      "pages": [489, 495]
+    },
+    {
+      "id": 44,
+      "arabic": "الدخان",
+      "latin": "Ad-Dukhan",
+      "meaning": "The Smoke",
+      "place": "meccan",
+      "ayahs": 59,
+      "pages": [496, 498]
+    },
+    {
+      "id": 45,
+      "arabic": "الجاثية",
+      "latin": "Al-Jathiyah",
+      "meaning": "The Crouching",
+      "place": "meccan",
+      "ayahs": 37,
+      "pages": [499, 502]
+    },
+    {
+      "id": 46,
+      "arabic": "الأحقاف",
+      "latin": "Al-Ahqaf",
+      "meaning": "The Wind-Curved Sandhills",
+      "place": "meccan",
+      "ayahs": 35,
+      "pages": [502, 506]
+    },
+    {
+      "id": 47,
+      "arabic": "محمد",
+      "latin": "Muhammad",
+      "meaning": "Muhammad",
+      "place": "medinan",
+      "ayahs": 38,
+      "pages": [507, 510]
+    },
+    {
+      "id": 48,
+      "arabic": "الفتح",
+      "latin": "Al-Fath",
+      "meaning": "The Victory",
+      "place": "medinan",
+      "ayahs": 29,
+      "pages": [511, 515]
+    },
+    {
+      "id": 49,
+      "arabic": "الحجرات",
+      "latin": "Al-Hujurat",
+      "meaning": "The Rooms",
+      "place": "medinan",
+      "ayahs": 18,
+      "pages": [515, 517]
+    },
+    {
+      "id": 50,
+      "arabic": "ق",
+      "latin": "Qaf",
+      "meaning": "The Letter \"Qaf\"",
+      "place": "meccan",
+      "ayahs": 45,
+      "pages": [518, 520]
+    },
+    {
+      "id": 51,
+      "arabic": "الذاريات",
+      "latin": "Adh-Dhariyat",
+      "meaning": "The Winnowing Winds",
+      "place": "meccan",
+      "ayahs": 60,
+      "pages": [520, 523]
+    },
+    {
+      "id": 52,
+      "arabic": "الطور",
+      "latin": "At-Tur",
+      "meaning": "The Mount",
+      "place": "meccan",
+      "ayahs": 49,
+      "pages": [523, 525]
+    },
+    {
+      "id": 53,
+      "arabic": "النجم",
+      "latin": "An-Najm",
+      "meaning": "The Star",
+      "place": "meccan",
+      "ayahs": 62,
+      "pages": [526, 528]
+    },
+    {
+      "id": 54,
+      "arabic": "القمر",
+      "latin": "Al-Qamar",
+      "meaning": "The Moon",
+      "place": "meccan",
+      "ayahs": 55,
+      "pages": [528, 531]
+    },
+    {
+      "id": 55,
+      "arabic": "الرحمن",
+      "latin": "Ar-Rahman",
+      "meaning": "The Beneficent",
+      "place": "medinan",
+      "ayahs": 78,
+      "pages": [531, 534]
+    },
+    {
+      "id": 56,
+      "arabic": "الواقعة",
+      "latin": "Al-Waqi'ah",
+      "meaning": "The Inevitable",
+      "place": "meccan",
+      "ayahs": 96,
+      "pages": [534, 537]
+    },
+    {
+      "id": 57,
+      "arabic": "الحديد",
+      "latin": "Al-Hadid",
+      "meaning": "The Iron",
+      "place": "medinan",
+      "ayahs": 29,
+      "pages": [537, 541]
+    },
+    {
+      "id": 58,
+      "arabic": "المجادلة",
+      "latin": "Al-Mujadila",
+      "meaning": "The Pleading Woman",
+      "place": "medinan",
+      "ayahs": 22,
+      "pages": [542, 545]
+    },
+    {
+      "id": 59,
+      "arabic": "الحشر",
+      "latin": "Al-Hashr",
+      "meaning": "The Exile",
+      "place": "medinan",
+      "ayahs": 24,
+      "pages": [545, 548]
+    },
+    {
+      "id": 60,
+      "arabic": "الممتحنة",
+      "latin": "Al-Mumtahanah",
+      "meaning": "She that is to be examined",
+      "place": "medinan",
+      "ayahs": 13,
+      "pages": [549, 551]
+    },
+    {
+      "id": 61,
+      "arabic": "الصف",
+      "latin": "As-Saf",
+      "meaning": "The Ranks",
+      "place": "medinan",
+      "ayahs": 14,
+      "pages": [551, 552]
+    },
+    {
+      "id": 62,
+      "arabic": "الجمعة",
+      "latin": "Al-Jumu'ah",
+      "meaning": "The Congregation, Friday",
+      "place": "medinan",
+      "ayahs": 11,
+      "pages": [553, 554]
+    },
+    {
+      "id": 63,
+      "arabic": "المنافقون",
+      "latin": "Al-Munafiqun",
+      "meaning": "The Hypocrites",
+      "place": "medinan",
+      "ayahs": 11,
+      "pages": [554, 555]
+    },
+    {
+      "id": 64,
+      "arabic": "التغابن",
+      "latin": "At-Taghabun",
+      "meaning": "The Mutual Disillusion",
+      "place": "medinan",
+      "ayahs": 18,
+      "pages": [556, 557]
+    },
+    {
+      "id": 65,
+      "arabic": "الطلاق",
+      "latin": "At-Talaq",
+      "meaning": "The Divorce",
+      "place": "medinan",
+      "ayahs": 12,
+      "pages": [558, 559]
+    },
+    {
+      "id": 66,
+      "arabic": "التحريم",
+      "latin": "At-Tahrim",
+      "meaning": "The Prohibition",
+      "place": "medinan",
+      "ayahs": 12,
+      "pages": [560, 561]
+    },
+    {
+      "id": 67,
+      "arabic": "الملك",
+      "latin": "Al-Mulk",
+      "meaning": "The Sovereignty",
+      "place": "meccan",
+      "ayahs": 30,
+      "pages": [562, 564]
+    },
+    {
+      "id": 68,
+      "arabic": "القلم",
+      "latin": "Al-Qalam",
+      "meaning": "The Pen",
+      "place": "meccan",
+      "ayahs": 52,
+      "pages": [564, 566]
+    },
+    {
+      "id": 69,
+      "arabic": "الحاقة",
+      "latin": "Al-Haqqah",
+      "meaning": "The Reality",
+      "place": "meccan",
+      "ayahs": 52,
+      "pages": [566, 568]
+    },
+    {
+      "id": 70,
+      "arabic": "المعارج",
+      "latin": "Al-Ma'arij",
+      "meaning": "The Ascending Stairways",
+      "place": "meccan",
+      "ayahs": 44,
+      "pages": [568, 570]
+    },
+    {
+      "id": 71,
+      "arabic": "نوح",
+      "latin": "Nuh",
+      "meaning": "Noah",
+      "place": "meccan",
+      "ayahs": 28,
+      "pages": [570, 571]
+    },
+    {
+      "id": 72,
+      "arabic": "الجن",
+      "latin": "Al-Jinn",
+      "meaning": "The Jinn",
+      "place": "meccan",
+      "ayahs": 28,
+      "pages": [572, 573]
+    },
+    {
+      "id": 73,
+      "arabic": "المزمل",
+      "latin": "Al-Muzzammil",
+      "meaning": "The Enshrouded One",
+      "place": "meccan",
+      "ayahs": 20,
+      "pages": [574, 575]
+    },
+    {
+      "id": 74,
+      "arabic": "المدثر",
+      "latin": "Al-Muddaththir",
+      "meaning": "The Cloaked One",
+      "place": "meccan",
+      "ayahs": 56,
+      "pages": [575, 577]
+    },
+    {
+      "id": 75,
+      "arabic": "القيامة",
+      "latin": "Al-Qiyamah",
+      "meaning": "The Resurrection",
+      "place": "meccan",
+      "ayahs": 40,
+      "pages": [577, 578]
+    },
+    {
+      "id": 76,
+      "arabic": "الانسان",
+      "latin": "Al-Insan",
+      "meaning": "The Man",
+      "place": "medinan",
+      "ayahs": 31,
+      "pages": [578, 580]
+    },
+    {
+      "id": 77,
+      "arabic": "المرسلات",
+      "latin": "Al-Mursalat",
+      "meaning": "The Emissaries",
+      "place": "meccan",
+      "ayahs": 50,
+      "pages": [580, 581]
+    },
+    {
+      "id": 78,
+      "arabic": "النبإ",
+      "latin": "An-Naba",
+      "meaning": "The Tidings",
+      "place": "meccan",
+      "ayahs": 40,
+      "pages": [582, 583]
+    },
+    {
+      "id": 79,
+      "arabic": "النازعات",
+      "latin": "An-Nazi'at",
+      "meaning": "Those who drag forth",
+      "place": "meccan",
+      "ayahs": 46,
+      "pages": [583, 584]
+    },
+    {
+      "id": 80,
+      "arabic": "عبس",
+      "latin": "'Abasa",
+      "meaning": "He Frowned",
+      "place": "meccan",
+      "ayahs": 42,
+      "pages": [585, 585]
+    },
+    {
+      "id": 81,
+      "arabic": "التكوير",
+      "latin": "At-Takwir",
+      "meaning": "The Overthrowing",
+      "place": "meccan",
+      "ayahs": 29,
+      "pages": [586, 586]
+    },
+    {
+      "id": 82,
+      "arabic": "الإنفطار",
+      "latin": "Al-Infitar",
+      "meaning": "The Cleaving",
+      "place": "meccan",
+      "ayahs": 19,
+      "pages": [587, 587]
+    },
+    {
+      "id": 83,
+      "arabic": "المطففين",
+      "latin": "Al-Mutaffifin",
+      "meaning": "The Defrauding",
+      "place": "meccan",
+      "ayahs": 36,
+      "pages": [587, 589]
+    },
+    {
+      "id": 84,
+      "arabic": "الإنشقاق",
+      "latin": "Al-Inshiqaq",
+      "meaning": "The Sundering",
+      "place": "meccan",
+      "ayahs": 25,
+      "pages": [589, 589]
+    },
+    {
+      "id": 85,
+      "arabic": "البروج",
+      "latin": "Al-Buruj",
+      "meaning": "The Mansions of the Stars",
+      "place": "meccan",
+      "ayahs": 22,
+      "pages": [590, 590]
+    },
+    {
+      "id": 86,
+      "arabic": "الطارق",
+      "latin": "At-Tariq",
+      "meaning": "The Nightcommer",
+      "place": "meccan",
+      "ayahs": 17,
+      "pages": [591, 591]
+    },
+    {
+      "id": 87,
+      "arabic": "الأعلى",
+      "latin": "Al-A'la",
+      "meaning": "The Most High",
+      "place": "meccan",
+      "ayahs": 19,
+      "pages": [591, 592]
+    },
+    {
+      "id": 88,
+      "arabic": "الغاشية",
+      "latin": "Al-Ghashiyah",
+      "meaning": "The Overwhelming",
+      "place": "meccan",
+      "ayahs": 26,
+      "pages": [592, 592]
+    },
+    {
+      "id": 89,
+      "arabic": "الفجر",
+      "latin": "Al-Fajr",
+      "meaning": "The Dawn",
+      "place": "meccan",
+      "ayahs": 30,
+      "pages": [593, 594]
+    },
+    {
+      "id": 90,
+      "arabic": "البلد",
+      "latin": "Al-Balad",
+      "meaning": "The City",
+      "place": "meccan",
+      "ayahs": 20,
+      "pages": [594, 594]
+    },
+    {
+      "id": 91,
+      "arabic": "الشمس",
+      "latin": "Ash-Shams",
+      "meaning": "The Sun",
+      "place": "meccan",
+      "ayahs": 15,
+      "pages": [595, 595]
+    },
+    {
+      "id": 92,
+      "arabic": "الليل",
+      "latin": "Al-Layl",
+      "meaning": "The Night",
+      "place": "meccan",
+      "ayahs": 21,
+      "pages": [595, 596]
+    },
+    {
+      "id": 93,
+      "arabic": "الضحى",
+      "latin": "Ad-Duhaa",
+      "meaning": "The Morning Hours",
+      "place": "meccan",
+      "ayahs": 11,
+      "pages": [596, 596]
+    },
+    {
+      "id": 94,
+      "arabic": "الشرح",
+      "latin": "Ash-Sharh",
+      "meaning": "The Relief",
+      "place": "meccan",
+      "ayahs": 8,
+      "pages": [596, 596]
+    },
+    {
+      "id": 95,
+      "arabic": "التين",
+      "latin": "At-Tin",
+      "meaning": "The Fig",
+      "place": "meccan",
+      "ayahs": 8,
+      "pages": [597, 597]
+    },
+    {
+      "id": 96,
+      "arabic": "العلق",
+      "latin": "Al-'Alaq",
+      "meaning": "The Clot",
+      "place": "meccan",
+      "ayahs": 19,
+      "pages": [597, 597]
+    },
+    {
+      "id": 97,
+      "arabic": "القدر",
+      "latin": "Al-Qadr",
+      "meaning": "The Power",
+      "place": "meccan",
+      "ayahs": 5,
+      "pages": [598, 598]
+    },
+    {
+      "id": 98,
+      "arabic": "البينة",
+      "latin": "Al-Bayyinah",
+      "meaning": "The Clear Proof",
+      "place": "medinan",
+      "ayahs": 8,
+      "pages": [598, 599]
+    },
+    {
+      "id": 99,
+      "arabic": "الزلزلة",
+      "latin": "Az-Zalzalah",
+      "meaning": "The Earthquake",
+      "place": "medinan",
+      "ayahs": 8,
+      "pages": [599, 599]
+    },
+    {
+      "id": 100,
+      "arabic": "العاديات",
+      "latin": "Al-'Adiyat",
+      "meaning": "The Courser",
+      "place": "meccan",
+      "ayahs": 11,
+      "pages": [599, 600]
+    },
+    {
+      "id": 101,
+      "arabic": "القارعة",
+      "latin": "Al-Qari'ah",
+      "meaning": "The Calamity",
+      "place": "meccan",
+      "ayahs": 11,
+      "pages": [600, 600]
+    },
+    {
+      "id": 102,
+      "arabic": "التكاثر",
+      "latin": "At-Takathur",
+      "meaning": "The Rivalry in world increase",
+      "place": "meccan",
+      "ayahs": 8,
+      "pages": [600, 600]
+    },
+    {
+      "id": 103,
+      "arabic": "العصر",
+      "latin": "Al-'Asr",
+      "meaning": "The Declining Day",
+      "place": "meccan",
+      "ayahs": 3,
+      "pages": [601, 601]
+    },
+    {
+      "id": 104,
+      "arabic": "الهمزة",
+      "latin": "Al-Humazah",
+      "meaning": "The Traducer",
+      "place": "meccan",
+      "ayahs": 9,
+      "pages": [601, 601]
+    },
+    {
+      "id": 105,
+      "arabic": "الفيل",
+      "latin": "Al-Fil",
+      "meaning": "The Elephant",
+      "place": "meccan",
+      "ayahs": 5,
+      "pages": [601, 601]
+    },
+    {
+      "id": 106,
+      "arabic": "قريش",
+      "latin": "Quraysh",
+      "meaning": "Quraysh",
+      "place": "meccan",
+      "ayahs": 4,
+      "pages": [602, 602]
+    },
+    {
+      "id": 107,
+      "arabic": "الماعون",
+      "latin": "Al-Ma'un",
+      "meaning": "The Small kindnesses",
+      "place": "meccan",
+      "ayahs": 7,
+      "pages": [602, 602]
+    },
+    {
+      "id": 108,
+      "arabic": "الكوثر",
+      "latin": "Al-Kawthar",
+      "meaning": "The Abundance",
+      "place": "meccan",
+      "ayahs": 3,
+      "pages": [602, 602]
+    },
+    {
+      "id": 109,
+      "arabic": "الكافرون",
+      "latin": "Al-Kafirun",
+      "meaning": "The Disbelievers",
+      "place": "meccan",
+      "ayahs": 6,
+      "pages": [603, 603]
+    },
+    {
+      "id": 110,
+      "arabic": "النصر",
+      "latin": "An-Nasr",
+      "meaning": "The Divine Support",
+      "place": "medinan",
+      "ayahs": 3,
+      "pages": [603, 603]
+    },
+    {
+      "id": 111,
+      "arabic": "المسد",
+      "latin": "Al-Masad",
+      "meaning": "The Palm Fiber",
+      "place": "meccan",
+      "ayahs": 5,
+      "pages": [603, 603]
+    },
+    {
+      "id": 112,
+      "arabic": "الإخلاص",
+      "latin": "Al-Ikhlas",
+      "meaning": "The Sincerity",
+      "place": "meccan",
+      "ayahs": 4,
+      "pages": [604, 604]
+    },
+    {
+      "id": 113,
+      "arabic": "الفلق",
+      "latin": "Al-Falaq",
+      "meaning": "The Daybreak",
+      "place": "meccan",
+      "ayahs": 5,
+      "pages": [604, 604]
+    },
+    {
+      "id": 114,
+      "arabic": "الناس",
+      "latin": "An-Nas",
+      "meaning": "Mankind",
+      "place": "meccan",
+      "ayahs": 6,
+      "pages": [604, 604]
+    }
+  ],
+  "juz": [
+    { "juz": 1, "surah": 1, "ayah": 1, "page": 1 },
+    { "juz": 2, "surah": 2, "ayah": 142, "page": 22 },
+    { "juz": 3, "surah": 2, "ayah": 253, "page": 42 },
+    { "juz": 4, "surah": 3, "ayah": 93, "page": 62 },
+    { "juz": 5, "surah": 4, "ayah": 24, "page": 82 },
+    { "juz": 6, "surah": 4, "ayah": 148, "page": 102 },
+    { "juz": 7, "surah": 5, "ayah": 82, "page": 121 },
+    { "juz": 8, "surah": 6, "ayah": 111, "page": 142 },
+    { "juz": 9, "surah": 7, "ayah": 88, "page": 162 },
+    { "juz": 10, "surah": 8, "ayah": 41, "page": 182 },
+    { "juz": 11, "surah": 9, "ayah": 93, "page": 201 },
+    { "juz": 12, "surah": 11, "ayah": 6, "page": 222 },
+    { "juz": 13, "surah": 12, "ayah": 53, "page": 242 },
+    { "juz": 14, "surah": 15, "ayah": 1, "page": 262 },
+    { "juz": 15, "surah": 17, "ayah": 1, "page": 282 },
+    { "juz": 16, "surah": 18, "ayah": 75, "page": 302 },
+    { "juz": 17, "surah": 21, "ayah": 1, "page": 322 },
+    { "juz": 18, "surah": 23, "ayah": 1, "page": 342 },
+    { "juz": 19, "surah": 25, "ayah": 21, "page": 362 },
+    { "juz": 20, "surah": 27, "ayah": 56, "page": 382 },
+    { "juz": 21, "surah": 29, "ayah": 46, "page": 402 },
+    { "juz": 22, "surah": 33, "ayah": 31, "page": 422 },
+    { "juz": 23, "surah": 36, "ayah": 28, "page": 442 },
+    { "juz": 24, "surah": 39, "ayah": 32, "page": 462 },
+    { "juz": 25, "surah": 41, "ayah": 47, "page": 482 },
+    { "juz": 26, "surah": 46, "ayah": 1, "page": 502 },
+    { "juz": 27, "surah": 51, "ayah": 31, "page": 522 },
+    { "juz": 28, "surah": 58, "ayah": 1, "page": 542 },
+    { "juz": 29, "surah": 67, "ayah": 1, "page": 562 },
+    { "juz": 30, "surah": 78, "ayah": 1, "page": 582 }
+  ]
+}
