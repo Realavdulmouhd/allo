@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "Allo",
+    "tagline": "Your allo, in your pocket."
+  },
+  "home": {
+    "startReading": "Start reading",
+    "readerSoon": "The mushaf reader arrives in the next build.",
+    "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher."
+  },
+  "settings": {
+    "title": "Settings",
+    "open": "Open settings",
+    "language": "Language",
+    "theme": "Page colour",
+    "restartNote": "The app will reload to change direction."
+  },
+  "theme": {
+    "system": "Automatic",
+    "light": "Light",
+    "sepia": "Paper",
+    "dark": "Dark",
+    "black": "True black"
+  }
+}

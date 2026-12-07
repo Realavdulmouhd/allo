@@ -1,0 +1,25 @@
+{
+  "app": {
+    "name": "Allo",
+    "tagline": "Allonka, a aljihunka."
+  },
+  "home": {
+    "startReading": "Fara karatu",
+    "readerSoon": "Karatun Mushaf yana zuwa a sabuntawa ta gaba.",
+    "practiceNote": "Allo taimako ne na yin atisaye, ba malami ba. Ka ci gaba da koyo wurin ƙwararren malami."
+  },
+  "settings": {
+    "title": "Saituna",
+    "open": "Buɗe saituna",
+    "language": "Harshe",
+    "theme": "Launin shafi",
+    "restartNote": "Manhajar za ta sake buɗewa don sauya alƙiblar rubutu."
+  },
+  "theme": {
+    "system": "Na atomatik",
+    "light": "Haske",
+    "sepia": "Takarda",
+    "dark": "Duhu",
+    "black": "Baƙi ƙirin"
+  }
+}
