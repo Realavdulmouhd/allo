@@ -1,4 +1,5 @@
 import { Link, Stack } from 'expo-router';
+import { BRAND } from '@/brand';
 import { useT } from '@/i18n';
 import { Pressable, View } from 'react-native';
 
@@ -39,7 +40,7 @@ export default function Home() {
           accessibilityRole="header"
           style={{ color: colors.primary }}
         >
-          {t('app.name')}
+          {BRAND.latin}
         </Text>
         <Text variant="title" tone="muted">
           {t('app.tagline')}
