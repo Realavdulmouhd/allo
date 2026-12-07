@@ -11,6 +11,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
+import { Grain } from '@/components/Grain';
 import { applyDocumentDirection, matchDirectionOnLaunch } from '@/i18n/direction';
 import { settingsStore, useSettings } from '@/lib/settings';
 import { useTheme } from '@/theme';
@@ -47,13 +48,9 @@ export default function RootLayout() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style={name === 'dark' || name === 'black' ? 'light' : 'dark'} />
       <Stack
-        screenOptions={{
-          headerShadowVisible: false,
-          headerStyle: { backgroundColor: colors.background },
-          headerTintColor: colors.text,
-          contentStyle: { backgroundColor: colors.background },
-        }}
+        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
       />
+      <Grain />
     </GestureHandlerRootView>
   );
 }
