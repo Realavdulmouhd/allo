@@ -30,15 +30,17 @@ supabase/            migrations (with RLS) and edge functions
 ## Right-to-left
 
 - `expo-localization` is configured with `supportsRTL: true`.
-- React Native fixes layout direction at startup. Changing between an RTL and an LTR language calls `I18nManager.forceRTL` and reloads the app (`src/i18n/direction.ts`).
-- On the web, direction follows `<html dir>`, set without a reload (`direction.web.ts`).
+- React Native fixes layout direction at startup. Moving between an RTL and an LTR language asks first, then calls `I18nManager.forceRTL` and restarts the app (`src/i18n/direction.ts`). English to Hausa needs no restart.
+- On the web, direction follows `<html dir>` and changes without a restart (`direction.web.ts`).
+- Screens use our own `TopBar`, not the native header, so the settings gear stays on the start side.
+- `Text` picks its font from the script of the string and its direction from the UI language.
 - Styles use `start`/`end`. ESLint rejects `left`/`right`/`marginLeft` and friends.
 
 ## Web rendering
 
-Web pages are rendered ahead of time (`web.output: "static"`) in Arabic. To keep the first client render identical to the HTML, saved settings load on the web only after a screen has hydrated (`hydrateWebSettings` in `src/lib/settings.ts`, called from `Screen`). Hosting is Cloudflare Pages; `public/_headers` sets COOP/COEP (needed for WebAssembly threads) and a Content Security Policy.
+Web pages are rendered ahead of time (`web.output: "static"`) in Arabic. `useSettings` gives React those same values while a page hydrates (the server snapshot of `useSyncExternalStore`), then the saved settings, so the first client render always matches the HTML. Components translate through `useT`, which follows the language they render in. Hosting is Cloudflare Pages; `public/_headers` sets COOP/COEP (needed for WebAssembly threads) and a Content Security Policy.
 
-`script-src` allows `'unsafe-inline'` because Expo inlines a hydration flag script. Replace with a hash once the output is stable.
+`script-src` allows `'unsafe-inline'` because Expo inlines a hydration flag script.
 
 ## Build variants
 

@@ -4,7 +4,7 @@ Accounts and dashboard settings the project depends on. Secrets never go in this
 
 ## GitHub
 
-- [ ] Create `Realavdulmouhd/allo`: public, empty (no README, licence or .gitignore)
+- [x] Repository `Realavdulmouhd/allo` (public)
 - [ ] Ruleset `protect-main` on the default branch: PR required, status check `ci` required, block force pushes, restrict deletions
 - [ ] Dependabot alerts and security updates on
 - [ ] CodeQL default setup on
@@ -13,9 +13,9 @@ Accounts and dashboard settings the project depends on. Secrets never go in this
 
 ## Expo / EAS
 
-- [ ] Expo account created (username: ______)
-- [ ] Project `allo` created; project ID added to `app.config.ts` (not secret)
-- [ ] Access token `github-actions` stored as GitHub Secret `EXPO_TOKEN`
+- [x] Expo account `realavdulmouhd`
+- [x] Project `allo`; project ID in `app.config.ts` (not secret)
+- [x] Access token stored as GitHub Secret `EXPO_TOKEN`
 - [ ] First Android preview build installed on the Samsung phone
 
 ## Supabase
