@@ -56,7 +56,7 @@ export default function Settings() {
       <Group title={t('groups.recitation')}>
         <ListRow icon="recitation" label={t('rows.check')} value={t('coming.eyebrow')} static />
       </Group>
-      <Group title={t('groups.language')}>
+      <Group>
         <ListRow
           testID="row-language"
           icon="language"
@@ -64,8 +64,6 @@ export default function Settings() {
           value={LANGUAGE_NAMES[language]}
           onPress={() => router.push('/settings/language')}
         />
-      </Group>
-      <Group title={t('groups.about')}>
         <ListRow
           icon="info"
           label={t('rows.about')}

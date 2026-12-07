@@ -34,7 +34,7 @@ export default function About() {
         </Text>
         <Text tone="muted">{t('about.privacyBody')}</Text>
       </View>
-      <Group title={t('groups.about')}>
+      <Group>
         <ListRow icon="version" label={t('about.version')} value={version} static />
         <ListRow
           icon="licences"

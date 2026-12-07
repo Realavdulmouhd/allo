@@ -61,9 +61,7 @@
   "groups": {
     "reading": "القراءة",
     "audio": "الصوت",
-    "recitation": "التلاوة",
-    "language": "اللغة",
-    "about": "عن التطبيق"
+    "recitation": "التلاوة"
   },
   "rows": {
     "theme": "المظهر",
