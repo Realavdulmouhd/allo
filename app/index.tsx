@@ -3,7 +3,7 @@ import { View } from 'react-native';
 
 import { BRAND } from '@/brand';
 import { Text } from '@/components/Text';
-import { TopBar } from '@/components/TopBar';
+import { GearButton, TopBar } from '@/components/TopBar';
 import { useT } from '@/i18n';
 import { space } from '@/theme';
 
@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <View style={{ flex: 1 }}>
       <Stack.Screen options={{ headerShown: false }} />
-      <TopBar />
+      <TopBar start={<GearButton />} />
       <View style={{ flex: 1, padding: space.lg, justifyContent: 'center', gap: space.sm }}>
         <Text variant="display" weight="bold" tone="primary" accessibilityRole="header">
           {BRAND.latin}

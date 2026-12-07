@@ -5,18 +5,14 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useT } from '@/i18n';
 import { space, touchTarget, useTheme } from '@/theme';
-import { Icon } from './Icon';
+import { Icon, type IconName } from './Icon';
 
-type Props = { title?: ReactNode; end?: ReactNode };
+type Props = { start?: ReactNode; title?: ReactNode; end?: ReactNode };
 
-// A plain row, not the native header: the gear is the first child, so it
-// sits on the start side in both directions on every platform.
-export function TopBar({ title, end }: Props) {
-  const { t } = useT();
-  const { colors } = useTheme();
+// A plain row, not the native header: the first child sits on the start
+// side in both directions on every platform.
+export function TopBar({ start, title, end }: Props) {
   const insets = useSafeAreaInsets();
-  const router = useRouter();
-
   return (
     <View
       testID="top-bar"
@@ -28,23 +24,58 @@ export function TopBar({ title, end }: Props) {
         minHeight: touchTarget + insets.top,
       }}
     >
-      <Pressable
-        testID="open-settings"
-        accessibilityRole="button"
-        accessibilityLabel={t('settings.open')}
-        onPress={() => router.push('/settings')}
-        style={({ pressed }) => ({
-          width: touchTarget,
-          height: touchTarget,
-          alignItems: 'center',
-          justifyContent: 'center',
-          opacity: pressed ? 0.6 : 1,
-        })}
-      >
-        <Icon name="settings" color={colors.text} />
-      </Pressable>
+      <View style={{ width: touchTarget, height: touchTarget }}>{start}</View>
       <View style={{ flex: 1, alignItems: 'center' }}>{title}</View>
       <View style={{ width: touchTarget, height: touchTarget }}>{end}</View>
     </View>
+  );
+}
+
+type IconButtonProps = { icon: IconName; label: string; onPress: () => void; testID?: string };
+
+export function IconButton({ icon, label, onPress, testID }: IconButtonProps) {
+  const { colors } = useTheme();
+  return (
+    <Pressable
+      testID={testID}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={({ pressed }) => ({
+        width: touchTarget,
+        height: touchTarget,
+        alignItems: 'center',
+        justifyContent: 'center',
+        opacity: pressed ? 0.6 : 1,
+      })}
+    >
+      <Icon name={icon} color={colors.text} />
+    </Pressable>
+  );
+}
+
+export function GearButton() {
+  const { t } = useT();
+  const router = useRouter();
+  return (
+    <IconButton
+      testID="open-settings"
+      icon="settings"
+      label={t('settings.open')}
+      onPress={() => router.push('/settings')}
+    />
+  );
+}
+
+export function BackButton() {
+  const { t } = useT();
+  const router = useRouter();
+  return (
+    <IconButton
+      testID="go-back"
+      icon="back"
+      label={t('nav.back')}
+      onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))}
+    />
   );
 }

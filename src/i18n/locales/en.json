@@ -24,5 +24,8 @@
     "toLtr": "Allo will restart to switch to left-to-right.",
     "confirm": "Restart",
     "cancel": "Cancel"
+  },
+  "nav": {
+    "back": "Back"
   }
 }
