@@ -34,14 +34,14 @@ export default function Home() {
       />
       <View style={{ alignItems: 'center', gap: space.sm, marginTop: space.xxl }}>
         <Text
-          size="display"
+          variant="display"
           weight="bold"
           accessibilityRole="header"
           style={{ color: colors.primary }}
         >
           {t('app.name')}
         </Text>
-        <Text size="lg" muted>
+        <Text variant="title" tone="muted">
           {t('app.tagline')}
         </Text>
       </View>
@@ -73,13 +73,13 @@ export default function Home() {
             {t('home.startReading')}
           </Text>
         </Pressable>
-        <Text muted size="sm">
+        <Text tone="muted" variant="caption">
           {t('home.readerSoon')}
         </Text>
       </View>
 
       <View style={{ flex: 1 }} />
-      <Text muted size="sm" style={{ textAlign: 'center' }}>
+      <Text tone="muted" variant="caption" style={{ textAlign: 'center' }}>
         {t('home.practiceNote')}
       </Text>
     </Screen>

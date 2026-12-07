@@ -2,7 +2,8 @@ import {
   IBMPlexSansArabic_400Regular,
   IBMPlexSansArabic_600SemiBold,
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
-import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { Amiri_400Regular, Amiri_700Bold } from '@expo-google-fonts/amiri';
+import { NotoSans_400Regular, NotoSans_600SemiBold } from '@expo-google-fonts/noto-sans';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -22,8 +23,10 @@ export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     IBMPlexSansArabic_400Regular,
     IBMPlexSansArabic_600SemiBold,
-    Inter_400Regular,
-    Inter_600SemiBold,
+    NotoSans_400Regular,
+    NotoSans_600SemiBold,
+    Amiri_400Regular,
+    Amiri_700Bold,
   });
 
   useEffect(() => {

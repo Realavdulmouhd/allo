@@ -1,21 +1,22 @@
 import { contrastRatio } from '../contrast';
 import { themes } from '../tokens';
 
-// WCAG AA: 4.5:1 for body text, 3:1 for large text and UI components.
+// WCAG AA: 4.5:1 for body text.
 describe.each(Object.entries(themes))('%s theme', (_, c) => {
-  it('body text meets AA', () => {
-    expect(contrastRatio(c.text, c.background)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(c.text, c.surface)).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio(c.textMuted, c.background)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it('primary buttons meet AA', () => {
-    expect(contrastRatio(c.onPrimary, c.primary)).toBeGreaterThanOrEqual(4.5);
-  });
-
-  it('mistake, correct and hint marks are readable on the page', () => {
-    for (const mark of [c.mistake, c.correct, c.hint]) {
-      expect(contrastRatio(mark, c.background)).toBeGreaterThanOrEqual(4.5);
-    }
+  it.each([
+    ['text', c.text, c.background],
+    ['text on cards', c.text, c.surface],
+    ['text on sunken areas', c.text, c.sunken],
+    ['muted text', c.textMuted, c.background],
+    ['muted text on cards', c.textMuted, c.surface],
+    ['primary buttons', c.onPrimary, c.primary],
+    ['primary as text', c.primary, c.background],
+    ['accent as text', c.accent, c.background],
+    ['gold as text', c.gold, c.background],
+    ['mistake marks', c.mistake, c.background],
+    ['correct marks', c.correct, c.background],
+    ['hint marks', c.hint, c.background],
+  ])('%s meet AA', (_, fg, bg) => {
+    expect(contrastRatio(fg, bg)).toBeGreaterThanOrEqual(4.5);
   });
 });

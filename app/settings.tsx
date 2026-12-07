@@ -9,7 +9,7 @@ import { Text } from '@/components/Text';
 import { useSettings, type ThemeChoice } from '@/lib/settings';
 import { space } from '@/theme';
 
-const THEME_CHOICES: ThemeChoice[] = ['system', 'light', 'sepia', 'dark', 'black'];
+const THEME_CHOICES: ThemeChoice[] = ['system', 'light', 'paper', 'dark', 'black'];
 
 export default function Settings() {
   const { t } = useT();
@@ -21,17 +21,17 @@ export default function Settings() {
       <Stack.Screen options={{ title: t('settings.title') }} />
 
       <View style={{ gap: space.md }}>
-        <Text size="lg" weight="bold" accessibilityRole="header">
+        <Text variant="title" weight="bold" accessibilityRole="header">
           {t('settings.language')}
         </Text>
         <LanguagePicker />
-        <Text muted size="sm">
+        <Text tone="muted" variant="caption">
           {t('settings.restartNote')}
         </Text>
       </View>
 
       <View style={{ gap: space.md }}>
-        <Text size="lg" weight="bold" accessibilityRole="header">
+        <Text variant="title" weight="bold" accessibilityRole="header">
           {t('settings.theme')}
         </Text>
         <View
