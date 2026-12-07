@@ -9,9 +9,11 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { Grain } from '@/components/Grain';
+import { isRTL } from '@/i18n/languages';
 import { applyDocumentDirection, matchDirectionOnLaunch } from '@/i18n/direction';
 import { settingsStore, useSettings } from '@/lib/settings';
 import { useTheme } from '@/theme';
@@ -47,10 +49,17 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: colors.background }}>
       <StatusBar style={name === 'dark' || name === 'black' ? 'light' : 'dark'} />
-      <Stack
-        screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.background } }}
-      />
-      <Grain />
+      {/* React Native Web turns start and end into left and right from the
+          nearest dir, not from <html dir>. Native ignores the prop. */}
+      <View style={{ flex: 1 }} {...({ dir: isRTL(language) ? 'rtl' : 'ltr' } as object)}>
+        <Stack
+          screenOptions={{
+            headerShown: false,
+            contentStyle: { backgroundColor: colors.background },
+          }}
+        />
+        <Grain />
+      </View>
     </GestureHandlerRootView>
   );
 }
