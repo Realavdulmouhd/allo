@@ -15,7 +15,15 @@ Allo's code is AGPL-3.0. Everything below keeps its own licence. Add an entry he
 
 Surah names, meanings, ayah counts, revelation place, page ranges and juz start pages in `src/data/index.json` come from the public Quran.com API v4 (https://api.quran.com/api/v4/chapters and /juzs). They are used for navigation only and will be replaced by the QUL database. No Quran text is bundled yet.
 
-Planned: Tanzil Uthmani (CC BY 3.0), QUL scripts, layout and metadata (licence per resource, recorded when imported).
+The data release (`quran.db`, page fonts) is built by `.github/workflows/data.yml` from the sources below. It is not in git; `scripts/fetch-data.mjs` downloads it and checks each file's SHA-256.
+
+| Source                                                                   | Licence                                                                                                          | Source link                                 | Used for                                   |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------ |
+| QUL word-by-word scripts, KFGQPC V2 layout, surah, juz and hizb metadata | Not stated on QUL as of 2026-12-07 (each resource shows no licence)                                              | https://qul.tarteel.ai                      | Words, glyph codes, page lines, navigation |
+| KFGQPC QPC V2 page fonts (`p1.ttf` to `p604.ttf`)                        | King Fahd Glorious Quran Printing Complex terms; the owner reads and records them before the first store release | https://dm.qurancomplex.gov.sa/copyright-2/ | Drawing each Mushaf page                   |
+| Tanzil Quran Text (Uthmani)                                              | CC BY 3.0, used unmodified with attribution                                                                      | https://tanzil.net                          | Build-time cross-check only; not shipped   |
+
+Translations are not in data v1. No translation ships until its licence is recorded here.
 
 ## Models
 
