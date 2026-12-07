@@ -1,13 +1,15 @@
 # Third-party licences
 
-Allo's code is AGPL-3.0. Everything below keeps its own licence. CI will fail when a data source, model or font is added without an entry here, and the in-app Attributions screen is generated from this list.
+Allo's code is AGPL-3.0. Everything below keeps its own licence. Add an entry here in the same commit that adds a font, data source or model.
 
 ## Fonts
 
-| Asset                | Licence     | Source                        |
-| -------------------- | ----------- | ----------------------------- |
-| IBM Plex Sans Arabic | SIL OFL 1.1 | https://github.com/IBM/plex   |
-| Inter                | SIL OFL 1.1 | https://github.com/rsms/inter |
+| Asset                | Licence     | Source                                            | Used for                                    |
+| -------------------- | ----------- | ------------------------------------------------- | ------------------------------------------- |
+| IBM Plex Sans Arabic | SIL OFL 1.1 | https://github.com/IBM/plex                       | Arabic interface text                       |
+| Noto Sans            | SIL OFL 1.1 | https://github.com/notofonts/latin-greek-cyrillic | English and Hausa interface text            |
+| Amiri                | SIL OFL 1.1 | https://github.com/aliftype/amiri                 | Arabic headings                             |
+| Material Symbols     | Apache-2.0  | https://github.com/google/material-design-icons   | Icons on Android and web (via expo-symbols) |
 
 ## Quran text and data
 
@@ -24,3 +26,5 @@ Allo does not host reciters' audio. Planned word timestamps: quranlab/quran-audi
 ## Libraries
 
 npm dependencies are listed in `package.json` with their own licences. Only libraries with unusual licences are listed here. None so far.
+
+opentype.js (MIT, https://github.com/opentypejs/opentype.js) is a dev dependency. Tests use it to check that the interface fonts contain every Hausa letter. It does not ship in the app.
