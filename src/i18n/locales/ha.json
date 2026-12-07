@@ -3,6 +3,18 @@
     "tagline": "Allonku, a aljihunku."
   },
   "home": {
+    "continue": "Ci gaba da karatu",
+    "start": "Fara karatu",
+    "meta": "Juz'i {{juz}} · Shafi {{page}}",
+    "index": "Fihirisa",
+    "surahs": "Sura",
+    "juzs": "Juz'i",
+    "pages": "Shafi",
+    "ayahs": "Ayoyi {{count}}",
+    "meccan": "Makkiya",
+    "medinan": "Madaniya",
+    "juz": "Juz'i {{n}}",
+    "page": "Shafi {{n}}",
     "practiceNote": "Allo taimako ne na yin bita, ba malami ba. Ku ci gaba da koyo wurin ƙwararren malami."
   },
   "settings": {
@@ -27,5 +39,66 @@
   },
   "nav": {
     "back": "Koma baya"
+  },
+  "tabs": {
+    "mushaf": "Mushafi",
+    "hifz": "Haddace",
+    "listen": "Saurara",
+    "progress": "Ci gaba"
+  },
+  "search": {
+    "open": "Nema",
+    "title": "Nema",
+    "body": "Nema ta kalma, sura ko aya za ta zo tare da rubutun Mushafi."
+  },
+  "coming": {
+    "eyebrow": "Yana zuwa",
+    "hifz": "Ku karanta daga haddarku, manhajar za ta bi ku kalma bayan kalma, a wayarku ba tare da intanet ba.",
+    "listen": "Karatun aya bayan aya tare da maimaitawa, Sheikh Maher Al-Muaiqly a gaba.",
+    "progress": "Tarihin karatunku da bitarku, a ajiye a wayarku.",
+    "page": "Duban shafi yana zuwa, daidai da Mushafin Madina da aka buga, layi bayan layi."
+  },
+  "groups": {
+    "reading": "Karatu",
+    "audio": "Sauti",
+    "recitation": "Tilawa",
+    "language": "Harshe",
+    "about": "Game da Allo"
+  },
+  "rows": {
+    "theme": "Salo",
+    "digits": "Lambobin Larabci",
+    "haptics": "Girgiza idan an taɓa",
+    "grain": "Zanen takarda",
+    "reciter": "Mai karatu",
+    "check": "Gyaran tilawa",
+    "about": "Game da Allo"
+  },
+  "reciter": {
+    "murattal": "Murattal",
+    "mujawwad": "Mujawwad",
+    "muallim": "Muallim (koyarwa)"
+  },
+  "about": {
+    "version": "Siga",
+    "licences": "Lasisi da ambato",
+    "privacy": "Muryarku ba ta barin wayarku.",
+    "privacyBody": "Gyaran tilawa zai yi aiki a cikin wayar kanta. Ba a aika rikodi, kuma ba a buƙatar asusu.",
+    "repo": "Lambar tushe"
+  },
+  "licences": {
+    "intro": "Lambar manhajar tana ƙarƙashin AGPL-3.0. Kowane abu a ƙasa yana da nasa lasisi.",
+    "fonts": "Haruffa da alamomi",
+    "data": "Bayanan sura",
+    "dataBody": "Sunayen sura, yawan ayoyi da shafuka daga API na Quran.com."
+  },
+  "onboarding": {
+    "language": "Zaɓi harshenku",
+    "look": "Zaɓi salo",
+    "reciter": "Zaɓi mai karatu",
+    "skip": "Tsallake",
+    "next": "Gaba",
+    "start": "Fara",
+    "step": "{{n}} cikin {{total}}"
   }
 }

@@ -24,9 +24,27 @@ export function TopBar({ start, title, end }: Props) {
         minHeight: touchTarget + insets.top,
       }}
     >
-      <View style={{ width: touchTarget, height: touchTarget }}>{start}</View>
-      <View style={{ flex: 1, alignItems: 'center' }}>{title}</View>
-      <View style={{ width: touchTarget, height: touchTarget }}>{end}</View>
+      <View
+        style={{
+          flex: 1,
+          minHeight: touchTarget,
+          alignItems: 'flex-start',
+          justifyContent: 'center',
+        }}
+      >
+        {start}
+      </View>
+      <View style={{ flexShrink: 1, maxWidth: '60%', alignItems: 'center' }}>{title}</View>
+      <View
+        style={{
+          flex: 1,
+          minHeight: touchTarget,
+          alignItems: 'flex-end',
+          justifyContent: 'center',
+        }}
+      >
+        {end}
+      </View>
     </View>
   );
 }
