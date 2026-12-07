@@ -6,8 +6,9 @@ import { needsRestart, restartInDirectionOf } from '@/i18n/direction';
 import { LANGUAGE_NAMES, LANGUAGES, type Language } from '@/i18n/languages';
 import { useSettings } from '@/lib/settings';
 import { space } from '@/theme';
-import { Chip } from './Chip';
+import { ChoiceTile } from './ChoiceTile';
 import { RestartSheet } from './RestartSheet';
+import { Text } from './Text';
 
 export function LanguagePicker() {
   const { t } = useT();
@@ -32,16 +33,21 @@ export function LanguagePicker() {
       <View
         accessibilityRole="radiogroup"
         accessibilityLabel={t('settings.language')}
-        style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }}
+        style={{ gap: space.sm }}
       >
         {LANGUAGES.map((code) => (
-          <Chip
+          <ChoiceTile
             key={code}
+            testID={`language-${code}`}
             lang={code}
             label={LANGUAGE_NAMES[code]}
             selected={language === code}
             onPress={() => choose(code)}
-          />
+          >
+            <Text variant="title" weight="bold">
+              {LANGUAGE_NAMES[code]}
+            </Text>
+          </ChoiceTile>
         ))}
       </View>
       <RestartSheet target={pending} onConfirm={confirmRestart} onCancel={() => setPending(null)} />

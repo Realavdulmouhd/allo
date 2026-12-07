@@ -42,6 +42,8 @@ Web pages are rendered ahead of time (`web.output: "static"`) in Arabic. `useSet
 
 `script-src` allows `'unsafe-inline'` because Expo inlines a hydration flag script.
 
+Known issue: English and Hausa visitors see the prerendered Arabic page for a moment before their saved language takes over. The fix is a static route per language (`/en/...`, `/ha/...`) that prerenders each page in its own language, planned with the Day 2 routes.
+
 ## Build variants
 
 `APP_VARIANT` (set per EAS profile) picks the app id and name, so dev, preview and store builds can be installed side by side:

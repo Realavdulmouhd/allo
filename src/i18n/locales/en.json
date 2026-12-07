@@ -3,6 +3,18 @@
     "tagline": "Your allo, in your pocket."
   },
   "home": {
+    "continue": "Continue reading",
+    "start": "Start reading",
+    "meta": "Juz {{juz}} · Page {{page}}",
+    "index": "Index",
+    "surahs": "Surah",
+    "juzs": "Juz",
+    "pages": "Page",
+    "ayahs": "{{count}} ayahs",
+    "meccan": "Meccan",
+    "medinan": "Medinan",
+    "juz": "Juz {{n}}",
+    "page": "Page {{n}}",
     "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher."
   },
   "settings": {
@@ -24,5 +36,69 @@
     "toLtr": "Allo will restart to switch to left-to-right.",
     "confirm": "Restart",
     "cancel": "Cancel"
+  },
+  "nav": {
+    "back": "Back"
+  },
+  "tabs": {
+    "mushaf": "Mushaf",
+    "hifz": "Hifz",
+    "listen": "Listen",
+    "progress": "Progress"
+  },
+  "search": {
+    "open": "Search",
+    "title": "Search",
+    "body": "Search by word, surah or ayah arrives with the Mushaf text."
+  },
+  "coming": {
+    "eyebrow": "Coming next",
+    "hifz": "Recite from memory and the app follows you word by word, offline, on your phone.",
+    "listen": "Ayah-by-ayah recitation with repeat, led by Sheikh Maher Al-Muaiqly.",
+    "progress": "Your reading and review history, kept on your phone.",
+    "page": "The page view arrives next, matching the printed Madani mushaf line for line."
+  },
+  "groups": {
+    "reading": "Reading",
+    "audio": "Audio",
+    "recitation": "Recitation",
+    "language": "Language",
+    "about": "About"
+  },
+  "rows": {
+    "theme": "Look",
+    "digits": "Arabic-Indic digits",
+    "haptics": "Touch feedback",
+    "grain": "Paper texture",
+    "reciter": "Reciter",
+    "check": "Recitation checking",
+    "about": "About Allo"
+  },
+  "reciter": {
+    "murattal": "Murattal",
+    "mujawwad": "Mujawwad",
+    "muallim": "Muallim (teaching)"
+  },
+  "about": {
+    "version": "Version",
+    "licences": "Licences and attributions",
+    "privacy": "Your voice never leaves your phone.",
+    "privacyBody": "Recitation checking will run on the phone itself. No recording is uploaded and no account is needed.",
+    "repo": "Source code"
+  },
+  "licences": {
+    "intro": "The app code is AGPL-3.0. Each item below keeps its own licence.",
+    "fonts": "Fonts and icons",
+    "data": "Surah data",
+    "dataBody": "Surah names, ayah counts and page ranges come from the Quran.com API."
+  },
+  "onboarding": {
+    "language": "Choose your language",
+    "look": "Choose a look",
+    "reciter": "Choose a reciter",
+    "skip": "Skip",
+    "next": "Next",
+    "start": "Start",
+    "step": "{{n}} of {{total}}"
   }
 }
