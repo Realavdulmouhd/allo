@@ -30,5 +30,10 @@ jobs:
       - run: npm run typecheck
       - run: npm run format:check
       - run: npm test -- --ci
+      - name: Data tool tests
+        run: python3 -m unittest discover -s tools/data/tests
+      - name: Data fetch tests
+        run: node --test scripts/fetch-data.test.mjs
+      - run: npm run fetch-data
       - run: npm audit --omit=dev --audit-level=high
       - run: npm run build:web
