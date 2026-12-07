@@ -4,16 +4,28 @@ import { createStore } from 'zustand/vanilla';
 import { createJSONStorage, persist } from 'zustand/middleware';
 
 import { detectLanguage, type Language } from '@/i18n/languages';
+import { DEFAULT_RECITER, type ReciterId } from '@/data/reciters';
 import type { ThemeName } from '@/theme/tokens';
 import { kvStorage } from './storage';
 
 export type ThemeChoice = ThemeName | 'system';
 
-export type SettingsState = {
+type Saved = {
   language: Language;
   theme: ThemeChoice;
+  // Arabic-Indic digits (٠١٢) in the Arabic interface.
+  arabicDigits: boolean;
+  haptics: boolean;
+  // Paper texture on the light themes.
+  grain: boolean;
+  reciter: ReciterId;
+  onboarded: boolean;
+};
+
+export type SettingsState = Saved & {
   setLanguage: (language: Language) => void;
   setTheme: (theme: ThemeChoice) => void;
+  set: (patch: Partial<Saved>) => void;
 };
 
 export const settingsStore = createStore<SettingsState>()(
@@ -21,14 +33,28 @@ export const settingsStore = createStore<SettingsState>()(
     (set) => ({
       language: detectLanguage(),
       theme: 'system',
+      arabicDigits: true,
+      haptics: true,
+      grain: true,
+      reciter: DEFAULT_RECITER,
+      onboarded: false,
       setLanguage: (language) => set({ language }),
       setTheme: (theme) => set({ theme }),
+      set: (patch) => set(patch),
     }),
     {
       name: 'allo.settings',
       version: 1,
       storage: createJSONStorage(() => kvStorage),
-      partialize: ({ language, theme }) => ({ language, theme }),
+      partialize: ({ language, theme, arabicDigits, haptics, grain, reciter, onboarded }) => ({
+        language,
+        theme,
+        arabicDigits,
+        haptics,
+        grain,
+        reciter,
+        onboarded,
+      }),
     },
   ),
 );
@@ -40,6 +66,11 @@ const prerenderState: SettingsState = {
   ...settingsStore.getState(),
   language: 'ar',
   theme: 'system',
+  arabicDigits: true,
+  grain: true,
+  // The home page is what gets prerendered; first-time visitors move on to
+  // onboarding once the page is live.
+  onboarded: true,
 };
 
 export function useSettings<T>(selector: (state: SettingsState) => T): T {
