@@ -7,12 +7,17 @@ on:
   workflow_dispatch:
     inputs:
       sources:
-        description: Release tag that holds the QUL source files
+        description: Tag name of the draft release that holds the QUL source files
         default: qul-sources-v1
         required: true
 
+# qul-sources-v1 is a draft release, so the QUL files are never public.
+# GitHub shows draft releases only to tokens with push access, so this job
+# needs contents: write. That is the narrowest permission that can read a
+# draft. The job only reads: it never pushes, tags or edits a release, and it
+# runs only when the owner starts it by hand.
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -20,6 +25,8 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
@@ -33,7 +40,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SOURCES: ${{ inputs.sources }}
         run: |
-          gh release download "$SOURCES" --dir sources
+          # gh finds a draft release by its pending tag name.
+          gh release download "$SOURCES" --repo "$GITHUB_REPOSITORY" --dir sources
           ls -la sources
 
       - name: Unpack the page fonts
