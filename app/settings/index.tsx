@@ -26,7 +26,7 @@ export default function Settings() {
         />
         {language === 'ar' ? (
           <ListRow
-            icon="digits"
+            icon={{ glyph: '١٢٣' }}
             label={t('rows.digits')}
             toggle={s.arabicDigits}
             onToggle={(on) => s.set({ arabicDigits: on })}

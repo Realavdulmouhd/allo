@@ -25,6 +25,12 @@ describe('settings in Arabic', () => {
     expect(headers()).toEqual(['الإعدادات', 'القراءة', 'الصوت', 'التلاوة']);
   });
 
+  it('shows Arabic-Indic digits as the digits icon', async () => {
+    await render(<Settings />);
+    expect(screen.getByText('١٢٣')).toBeOnTheScreen();
+    expect(screen.queryByTestId('icon-digits')).toBeNull();
+  });
+
   it('does not repeat the screen title over the About rows', async () => {
     await render(<About />);
     expect(headers().filter((h) => h === 'عن التطبيق')).toHaveLength(1);
