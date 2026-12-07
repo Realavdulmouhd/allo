@@ -58,7 +58,9 @@
     "test": "jest",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "build:web": "expo export --platform web"
+    "build:web": "expo export --platform web",
+    "fetch-data": "node scripts/fetch-data.mjs",
+    "eas-build-post-install": "node scripts/fetch-data.mjs"
   },
   "private": true,
   "license": "AGPL-3.0-only",

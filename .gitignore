@@ -46,3 +46,9 @@ example
 .env
 .env.*
 !.env.example
+
+# data release files, fetched by scripts/fetch-data.mjs
+/assets/data/
+# QUL downloads used by tools/data, never committed
+/sources/
+__pycache__/
