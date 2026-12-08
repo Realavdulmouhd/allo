@@ -33,12 +33,6 @@ export default function Settings() {
           />
         ) : null}
         <ListRow
-          icon="grain"
-          label={t('rows.grain')}
-          toggle={s.grain}
-          onToggle={(on) => s.set({ grain: on })}
-        />
-        <ListRow
           icon="haptics"
           label={t('rows.haptics')}
           toggle={s.haptics}

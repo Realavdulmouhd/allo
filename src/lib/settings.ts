@@ -16,8 +16,6 @@ type Saved = {
   // Arabic-Indic digits (٠١٢) in the Arabic interface.
   arabicDigits: boolean;
   haptics: boolean;
-  // Paper texture on the light themes.
-  grain: boolean;
   reciter: ReciterId;
   // Last page opened in the Mushaf; null until the reader opens one.
   lastPage: number | null;
@@ -34,7 +32,6 @@ const defaults: Saved = {
   theme: 'system',
   arabicDigits: true,
   haptics: true,
-  grain: true,
   reciter: DEFAULT_RECITER,
   lastPage: null,
 };
@@ -57,12 +54,12 @@ export const settingsStore = createStore<SettingsState>()(
         return rest as SettingsState;
       },
       storage: createJSONStorage(() => kvStorage),
-      partialize: ({ language, theme, arabicDigits, haptics, grain, reciter, lastPage }) => ({
+      partialize: ({ language, theme, arabicDigits, haptics, reciter, lastPage }) => ({
         language,
         theme,
         arabicDigits,
         haptics,
-        grain,
+
         reciter,
         lastPage,
       }),
