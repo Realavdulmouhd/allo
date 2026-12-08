@@ -13,6 +13,7 @@ import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { Grain } from '@/components/Grain';
+import { Splash } from '@/components/Splash';
 import { isRTL } from '@/i18n/languages';
 import { applyDocumentDirection, matchDirectionOnLaunch } from '@/i18n/direction';
 import { settingsStore, useSettings } from '@/lib/settings';
@@ -60,6 +61,7 @@ export default function RootLayout() {
           }}
         />
         <Grain />
+        <Splash />
       </View>
     </GestureHandlerRootView>
   );

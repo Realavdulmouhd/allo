@@ -32,6 +32,8 @@ As read from https://dm.qurancomplex.gov.sa/copyright-2/ on 2026-12-08:
 
 Allo uses the font files unmodified.
 
+The splash basmala, `assets/images/basmala.png`, is Al-Fatiha 1:1 drawn from the page 1 font by `tools/splash/basmala.js`. The font file itself is not changed or shipped by that script.
+
 Translations are not in data v1. No translation ships until its licence is recorded here.
 
 ## Models

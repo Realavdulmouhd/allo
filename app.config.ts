@@ -60,11 +60,11 @@ const config: ExpoConfig = {
     ['expo-localization', { supportsRTL: true }],
     [
       'expo-splash-screen',
+      // Only the page colour of the paper and dark themes. The basmala and
+      // name come in the app's own splash, which starts on the same colour.
       {
-        backgroundColor: '#F3EBDD',
-        dark: { backgroundColor: '#000000' },
-        image: './assets/images/splash-icon.png',
-        imageWidth: 96,
+        backgroundColor: '#F6F1E7',
+        dark: { backgroundColor: '#101113' },
       },
     ],
     'expo-font',
