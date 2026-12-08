@@ -4,12 +4,11 @@ Allo's code is AGPL-3.0. Everything below keeps its own licence. Add an entry he
 
 ## Fonts
 
-| Asset                | Licence     | Source                                            | Used for                                    |
-| -------------------- | ----------- | ------------------------------------------------- | ------------------------------------------- |
-| IBM Plex Sans Arabic | SIL OFL 1.1 | https://github.com/IBM/plex                       | Arabic interface text                       |
-| Noto Sans            | SIL OFL 1.1 | https://github.com/notofonts/latin-greek-cyrillic | English and Hausa interface text            |
-| Amiri                | SIL OFL 1.1 | https://github.com/aliftype/amiri                 | Arabic headings                             |
-| Material Symbols     | Apache-2.0  | https://github.com/google/material-design-icons   | Icons on Android and web (via expo-symbols) |
+| Asset                             | Licence     | Source                                          | Used for                                                                             |
+| --------------------------------- | ----------- | ----------------------------------------------- | ------------------------------------------------------------------------------------ |
+| IBM Plex Sans Arabic              | SIL OFL 1.1 | https://github.com/IBM/plex                     | Arabic interface text                                                                |
+| Inter                             | SIL OFL 1.1 | https://github.com/rsms/inter                   | English and Hausa interface text                                                     |
+| Material Symbols Rounded (filled) | Apache-2.0  | https://github.com/google/material-design-icons | Every icon. `assets/fonts/AlloIcons.ttf` is a subset made by `tools/icons/subset.py` |
 
 ## Quran text and data
 
@@ -32,6 +31,8 @@ As read from https://dm.qurancomplex.gov.sa/copyright-2/ on 2026-12-08:
 - Not covered: the page names no licence and says nothing about modifying or redistributing the files.
 
 Allo uses the font files unmodified.
+
+The splash basmala, `assets/images/basmala.png`, is Al-Fatiha 1:1 drawn from the page 1 font by `tools/splash/basmala.js`. The font file itself is not changed or shipped by that script.
 
 Translations are not in data v1. No translation ships until its licence is recorded here.
 

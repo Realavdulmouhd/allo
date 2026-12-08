@@ -1,19 +1,12 @@
-import { View } from 'react-native';
-
-import { ComingNext } from '@/components/ComingNext';
-import { MainTopBar } from '@/components/MainTopBar';
+import { SoonCard } from '@/components/SoonCard';
+import { TabScreen } from '@/components/TabScreen';
 import { useT } from '@/i18n';
 
 export default function Listen() {
   const { t } = useT();
   return (
-    <View style={{ flex: 1 }}>
-      <MainTopBar title={t('tabs.listen')} />
-      <ComingNext
-        eyebrow={t('coming.eyebrow')}
-        title={t('tabs.listen')}
-        body={t('coming.listen')}
-      />
-    </View>
+    <TabScreen title={t('tabs.listen')}>
+      <SoonCard icon="listen" label={t('coming.eyebrow')} body={t('coming.listen')} />
+    </TabScreen>
   );
 }

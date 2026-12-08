@@ -1,21 +1,16 @@
 import { useRouter } from 'expo-router';
 
 import { useT } from '@/i18n';
-import { Text } from './Text';
 import { GearButton, IconButton, TopBar } from './TopBar';
 
-// Gear on the start side, title in the middle, search on the end side.
-export function MainTopBar({ title }: { title: string }) {
+// Gear on the start side, search on the end side. Screens put their own
+// large title under the bar.
+export function MainTopBar() {
   const { t } = useT();
   const router = useRouter();
   return (
     <TopBar
       start={<GearButton />}
-      title={
-        <Text variant="bodyLarge" weight="bold" accessibilityRole="header" numberOfLines={1}>
-          {title}
-        </Text>
-      }
       end={
         <IconButton
           testID="open-search"

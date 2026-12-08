@@ -1,9 +1,10 @@
 import ar from '../locales/ar.json';
 
-// House style for interface Arabic: no harakat (fatha to sukun, tanween,
-// shadda, dagger alif) and no tatweel. Quran text is not interface copy and
-// never passes through these files.
-const MARKS = /[\u064B-\u065F\u0670\u0640]/;
+// Interface Arabic is written without harakat. Two marks are allowed: tanween
+// fath on words that always carry it in print (شكرًا) and a shadda where a word
+// would be misread. Tatweel is never allowed. Quran text never passes through
+// these files.
+const FORBIDDEN = /[\u064C-\u0650\u0652-\u065F\u0670\u0640]/;
 
 function entries(obj: object, prefix = ''): [string, string][] {
   return Object.entries(obj).flatMap(([k, v]) =>
@@ -14,7 +15,19 @@ function entries(obj: object, prefix = ''): [string, string][] {
 }
 
 describe('Arabic interface strings', () => {
-  it.each(entries(ar))('%s has no harakat or tatweel', (_, value) => {
-    expect(value).not.toMatch(MARKS);
+  it.each(entries(ar))(
+    '%s has no harakat beyond tanween fath and shadda, and no tatweel',
+    (_, value) => {
+      expect(value).not.toMatch(FORBIDDEN);
+    },
+  );
+
+  it('allows tanween fath and shadda', () => {
+    expect('شكرًا').not.toMatch(FORBIDDEN);
+    expect('مدّ').not.toMatch(FORBIDDEN);
+  });
+
+  it('rejects other harakat and tatweel', () => {
+    for (const word of ['لوحُك', 'شيخٍ', 'تخطَ', 'بـ', 'هٰذا']) expect(FORBIDDEN.test(word)).toBe(true);
   });
 });

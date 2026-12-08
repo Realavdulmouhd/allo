@@ -9,6 +9,7 @@ import type { ThemeName } from '@/theme/tokens';
 import { kvStorage } from './storage';
 
 export type ThemeChoice = ThemeName | 'system';
+export type MistakeFeedback = 'vibration' | 'sound' | 'both' | 'none';
 
 type Saved = {
   language: Language;
@@ -16,10 +17,9 @@ type Saved = {
   // Arabic-Indic digits (٠١٢) in the Arabic interface.
   arabicDigits: boolean;
   haptics: boolean;
-  // Paper texture on the light themes.
-  grain: boolean;
   reciter: ReciterId;
-  onboarded: boolean;
+  // How the app tells the reader it heard a mistake while they recite.
+  mistakeFeedback: MistakeFeedback;
   // Last page opened in the Mushaf; null until the reader opens one.
   lastPage: number | null;
 };
@@ -35,9 +35,8 @@ const defaults: Saved = {
   theme: 'system',
   arabicDigits: true,
   haptics: true,
-  grain: true,
   reciter: DEFAULT_RECITER,
-  onboarded: false,
+  mistakeFeedback: 'vibration',
   lastPage: null,
 };
 
@@ -52,25 +51,28 @@ export const settingsStore = createStore<SettingsState>()(
     }),
     {
       name: 'allo.settings',
-      version: 1,
+      version: 2,
+      // Version 1 stored whether onboarding was done. Onboarding is gone.
+      migrate: (saved) => {
+        const { onboarded: _, ...rest } = saved as Saved & { onboarded?: boolean };
+        return rest as SettingsState;
+      },
       storage: createJSONStorage(() => kvStorage),
       partialize: ({
         language,
         theme,
         arabicDigits,
         haptics,
-        grain,
         reciter,
-        onboarded,
+        mistakeFeedback,
         lastPage,
       }) => ({
         language,
         theme,
         arabicDigits,
         haptics,
-        grain,
         reciter,
-        onboarded,
+        mistakeFeedback,
         lastPage,
       }),
     },
@@ -85,9 +87,6 @@ export const settingsStore = createStore<SettingsState>()(
 export const prerenderState: SettingsState = {
   ...settingsStore.getState(),
   ...defaults,
-  // The home page is what gets prerendered; first-time visitors move on to
-  // onboarding once the page is live.
-  onboarded: true,
 };
 
 export function useSettings<T>(selector: (state: SettingsState) => T): T {

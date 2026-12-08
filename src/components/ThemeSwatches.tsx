@@ -3,7 +3,7 @@ import { Pressable, useColorScheme, View } from 'react-native';
 import { useT } from '@/i18n';
 import { tick } from '@/lib/haptics';
 import { useSettings, type ThemeChoice } from '@/lib/settings';
-import { fontFor, radius, space, themes, useTheme, type ThemeName } from '@/theme';
+import { fontFamilies, radius, space, themes, useTheme, type ThemeName } from '@/theme';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
@@ -64,7 +64,7 @@ function Swatch({ choice, label, selected, onPress }: SwatchProps) {
           height: 96,
           borderRadius: radius.md,
           borderWidth: selected ? 2 : 1,
-          borderColor: selected ? colors.primary : colors.border,
+          borderColor: selected ? colors.accent : colors.border,
           backgroundColor: page.background,
           padding: space.sm + 4,
           justifyContent: 'center',
@@ -78,7 +78,7 @@ function Swatch({ choice, label, selected, onPress }: SwatchProps) {
           maxFontSizeMultiplier={1.2}
           style={{
             color: page.text,
-            fontFamily: fontFor('arabic', 'title', 'bold'),
+            fontFamily: fontFamilies.arabic.bold,
             fontSize: 18,
             lineHeight: 30,
             textAlign: 'center',
@@ -96,12 +96,12 @@ function Swatch({ choice, label, selected, onPress }: SwatchProps) {
               width: 22,
               height: 22,
               borderRadius: 11,
-              backgroundColor: colors.primary,
+              backgroundColor: colors.accent,
               alignItems: 'center',
               justifyContent: 'center',
             }}
           >
-            <Icon name="check" size={14} color={colors.onPrimary} />
+            <Icon name="check" size={14} color={colors.onAccent} />
           </View>
         ) : null}
       </View>

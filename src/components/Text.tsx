@@ -3,12 +3,20 @@ import { Platform, Text as RNText, type TextProps } from 'react-native';
 
 import { isRTL } from '@/i18n/languages';
 import { useSettings } from '@/lib/settings';
-import { fontFor, scriptOf, typeScale, useTheme, type Script, type TextVariant } from '@/theme';
+import {
+  fontFamilies,
+  scriptOf,
+  typeScale,
+  useTheme,
+  type Script,
+  type TextVariant,
+  type Weight,
+} from '@/theme';
 
 type Props = TextProps & {
   variant?: TextVariant;
-  weight?: 'regular' | 'bold';
-  tone?: 'default' | 'muted' | 'primary' | 'accent' | 'onPrimary';
+  weight?: Weight;
+  tone?: 'default' | 'muted' | 'accent' | 'onAccent';
   // Override when the string itself does not tell, e.g. an empty label.
   script?: Script;
 };
@@ -41,13 +49,12 @@ export function Text({
   const { colors } = useTheme();
   const rtl = useSettings((st) => isRTL(st.language));
   const s = script ?? scriptOf(plainText(children));
-  const { size, lineHeight } = typeScale[s][variant];
+  const { size, lineHeight, tracking } = typeScale[s][variant];
   const color = {
     default: colors.text,
     muted: colors.textMuted,
-    primary: colors.primary,
-    accent: colors.accent,
-    onPrimary: colors.onPrimary,
+    accent: colors.icon,
+    onAccent: colors.onAccent,
   }[tone];
 
   return (
@@ -57,9 +64,10 @@ export function Text({
       style={[
         {
           color,
-          fontFamily: fontFor(s, variant, weight),
+          fontFamily: fontFamilies[s][weight],
           fontSize: size,
           lineHeight,
+          letterSpacing: tracking,
           writingDirection: s === 'arabic' ? 'rtl' : 'ltr',
           textAlign: startAlign(Platform.OS, rtl),
         },

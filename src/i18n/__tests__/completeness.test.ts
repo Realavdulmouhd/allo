@@ -15,12 +15,31 @@ function values(obj: object): string[] {
   return Object.values(obj).flatMap((v) => (typeof v === 'object' && v !== null ? values(v) : [v]));
 }
 
+const PLURAL = /_(zero|one|two|few|many|other)$/;
+
+// Plural keys differ by language (Arabic has six forms, English two), so
+// keys are compared without their plural suffix.
+function baseKeys(obj: object): string[] {
+  return [...new Set(keys(obj).map((k) => k.replace(PLURAL, '')))].sort();
+}
+
 const locales = { ar, en, ha };
-const reference = keys(en).sort();
+const reference = baseKeys(en);
 
 describe.each(Object.entries(locales))('locale %s', (_, strings) => {
   it('has exactly the same keys as English', () => {
-    expect(keys(strings).sort()).toEqual(reference);
+    expect(baseKeys(strings)).toEqual(reference);
+  });
+
+  it('has every plural form the language needs', () => {
+    const language = Object.keys(locales).find(
+      (l) => locales[l as keyof typeof locales] === strings,
+    )!;
+    const forms = new Intl.PluralRules(language).resolvedOptions().pluralCategories;
+    const plural = keys(strings).filter((k) => PLURAL.test(k));
+    for (const base of new Set(plural.map((k) => k.replace(PLURAL, '')))) {
+      for (const form of forms) expect(plural).toContain(`${base}_${form}`);
+    }
   });
 
   it('has no empty strings', () => {
@@ -44,7 +63,7 @@ function sources(dir: string): string[] {
 
 it('has a string for every literal key the code asks for', () => {
   const root = join(__dirname, '../../..');
-  const known = new Set(keys(en));
+  const known = new Set([...keys(en), ...baseKeys(en)]);
   const missing = [...sources(join(root, 'app')), ...sources(join(root, 'src'))].flatMap((file) =>
     [...readFileSync(file, 'utf8').matchAll(/\bt\('([a-zA-Z]+\.[a-zA-Z.]+)'/g)]
       .map((m) => m[1])

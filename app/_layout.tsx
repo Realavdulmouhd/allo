@@ -1,9 +1,9 @@
 import {
   IBMPlexSansArabic_400Regular,
   IBMPlexSansArabic_600SemiBold,
+  IBMPlexSansArabic_700Bold,
 } from '@expo-google-fonts/ibm-plex-sans-arabic';
-import { Amiri_400Regular, Amiri_700Bold } from '@expo-google-fonts/amiri';
-import { NotoSans_400Regular, NotoSans_600SemiBold } from '@expo-google-fonts/noto-sans';
+import { Inter_400Regular, Inter_600SemiBold, Inter_700Bold } from '@expo-google-fonts/inter';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -13,6 +13,7 @@ import { View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 
 import { Grain } from '@/components/Grain';
+import { Splash } from '@/components/Splash';
 import { isRTL } from '@/i18n/languages';
 import { applyDocumentDirection, matchDirectionOnLaunch } from '@/i18n/direction';
 import { settingsStore, useSettings } from '@/lib/settings';
@@ -26,10 +27,11 @@ export default function RootLayout() {
   const [fontsLoaded] = useFonts({
     IBMPlexSansArabic_400Regular,
     IBMPlexSansArabic_600SemiBold,
-    NotoSans_400Regular,
-    NotoSans_600SemiBold,
-    Amiri_400Regular,
-    Amiri_700Bold,
+    IBMPlexSansArabic_700Bold,
+    Inter_400Regular,
+    Inter_600SemiBold,
+    Inter_700Bold,
+    AlloIcons: require('../assets/fonts/AlloIcons.ttf'),
   });
 
   useEffect(() => {
@@ -59,6 +61,7 @@ export default function RootLayout() {
           }}
         />
         <Grain />
+        <Splash />
       </View>
     </GestureHandlerRootView>
   );

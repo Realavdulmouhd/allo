@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 
+import { useT } from '@/i18n';
 import type { Language } from '@/i18n/languages';
 import { useSettings } from './settings';
 
@@ -17,5 +18,18 @@ export function useNumber() {
   return useCallback(
     (n: number) => formatNumber(n, language, arabicDigits),
     [language, arabicDigits],
+  );
+}
+
+type Counted = 'ayahs' | 'pages' | 'juzs';
+
+// "7 ayahs" in the interface language, with the right Arabic plural form and
+// the digits the reader chose.
+export function useCount() {
+  const { t } = useT();
+  const num = useNumber();
+  return useCallback(
+    (what: Counted, n: number) => t(`count.${what}`, { count: n, n: num(n) }),
+    [t, num],
   );
 }

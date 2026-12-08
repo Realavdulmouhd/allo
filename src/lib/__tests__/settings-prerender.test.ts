@@ -13,9 +13,7 @@ jest.mock('@/lib/storage', () => ({
               theme: 'dark',
               arabicDigits: false,
               haptics: false,
-              grain: false,
               reciter: 'maher-muaiqly',
-              onboarded: true,
               lastPage: 12,
             },
             version: 1,
@@ -36,8 +34,6 @@ it('prerenders with defaults, not with saved settings', () => {
     theme: 'system',
     arabicDigits: true,
     haptics: true,
-    grain: true,
-    onboarded: true,
     lastPage: null,
   });
 });

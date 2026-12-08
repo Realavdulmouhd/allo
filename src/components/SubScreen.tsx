@@ -7,9 +7,11 @@ import { contentMaxWidth, space } from '@/theme';
 import { Text } from './Text';
 import { BackButton, TopBar } from './TopBar';
 
-// A pushed screen: back chevron on the start side, title in the middle,
-// content in a column no wider than a comfortable reading width.
-export function SubScreen({ title, children }: { title: string; children: ReactNode }) {
+type Props = { title: string; large?: boolean; children: ReactNode };
+
+// A pushed screen: back chevron on the start side, title in the middle or,
+// when large, under the bar. Content stays in a comfortable reading width.
+export function SubScreen({ title, large = false, children }: Props) {
   const insets = useSafeAreaInsets();
   return (
     <View style={{ flex: 1 }}>
@@ -17,9 +19,11 @@ export function SubScreen({ title, children }: { title: string; children: ReactN
       <TopBar
         start={<BackButton />}
         title={
-          <Text variant="bodyLarge" weight="bold" accessibilityRole="header" numberOfLines={1}>
-            {title}
-          </Text>
+          large ? undefined : (
+            <Text variant="bodyLarge" weight="bold" accessibilityRole="header" numberOfLines={1}>
+              {title}
+            </Text>
+          )
         }
       />
       <ScrollView
@@ -32,6 +36,11 @@ export function SubScreen({ title, children }: { title: string; children: ReactN
           alignSelf: 'center',
         }}
       >
+        {large ? (
+          <Text variant="display" weight="bold" accessibilityRole="header">
+            {title}
+          </Text>
+        ) : null}
         {children}
       </ScrollView>
     </View>

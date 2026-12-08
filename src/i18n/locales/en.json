@@ -10,12 +10,14 @@
     "surahs": "Surah",
     "juzs": "Juz",
     "pages": "Page",
-    "ayahs": "{{count}} ayahs",
     "meccan": "Meccan",
     "medinan": "Medinan",
     "juz": "Juz {{n}}",
     "page": "Page {{n}}",
-    "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher."
+    "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher.",
+    "greeting": "Assalamu alaikum",
+    "streak": "Days in a row",
+    "streakStart": "Read one page today to start"
   },
   "settings": {
     "title": "Settings",
@@ -59,18 +61,30 @@
     "page": "The page view arrives next, matching the printed Madani mushaf line for line."
   },
   "groups": {
-    "reading": "Reading",
-    "audio": "Audio",
-    "recitation": "Recitation"
+    "recitation": "Recitation",
+    "listening": "Listening",
+    "quran": "Quran appearance",
+    "appearance": "Appearance",
+    "downloads": "Downloads",
+    "about": "Privacy and about"
   },
   "rows": {
     "theme": "Look",
     "digits": "Arabic-Indic digits",
     "haptics": "Touch feedback",
-    "grain": "Paper texture",
     "reciter": "Reciter",
-    "check": "Recitation checking",
-    "about": "About Allo"
+    "feedback": "Mistake feedback",
+    "mode": "Recitation mode",
+    "hide": "Hide ayahs",
+    "speed": "Playback speed",
+    "repeat": "Repeat",
+    "layout": "Mushaf layout",
+    "tajweed": "Tajweed colours",
+    "fontSize": "Font size",
+    "recitations": "Recitations",
+    "pageFonts": "Page fonts",
+    "translations": "Translations",
+    "privacy": "Privacy"
   },
   "reciter": {
     "murattal": "Murattal",
@@ -90,13 +104,31 @@
     "data": "Surah data",
     "dataBody": "Surah names, ayah counts and page ranges come from the Quran.com API."
   },
-  "onboarding": {
-    "language": "Choose your language",
-    "look": "Choose a look",
-    "reciter": "Choose a reciter",
-    "skip": "Skip",
-    "next": "Next",
-    "start": "Start",
-    "step": "{{n}} of {{total}}"
+  "count": {
+    "ayahs_one": "{{n}} ayah",
+    "ayahs_other": "{{n}} ayahs",
+    "pages_one": "{{n}} page",
+    "pages_other": "{{n}} pages",
+    "juzs_one": "{{n}} juz",
+    "juzs_other": "{{n}} juz"
+  },
+  "week": {
+    "sat": "Sat",
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri"
+  },
+  "feedback": {
+    "body": "How Allo tells you it heard a mistake.",
+    "vibration": "Vibration",
+    "sound": "Sound",
+    "both": "Sound and vibration",
+    "none": "Off"
+  },
+  "mic": {
+    "why": "Allo listens on your phone to follow your recitation. Your voice never leaves your device."
   }
 }

@@ -4,8 +4,9 @@ import { parse } from 'opentype.js';
 const HAUSA = [...'ɓɗƙƴƁƊƘƳ'];
 
 const latinUiFonts = [
-  '@expo-google-fonts/noto-sans/400Regular/NotoSans_400Regular.ttf',
-  '@expo-google-fonts/noto-sans/600SemiBold/NotoSans_600SemiBold.ttf',
+  '@expo-google-fonts/inter/400Regular/Inter_400Regular.ttf',
+  '@expo-google-fonts/inter/600SemiBold/Inter_600SemiBold.ttf',
+  '@expo-google-fonts/inter/700Bold/Inter_700Bold.ttf',
 ];
 
 function load(path: string) {
