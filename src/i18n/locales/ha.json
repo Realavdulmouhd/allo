@@ -14,7 +14,10 @@
     "medinan": "Madaniya",
     "juz": "Juz'i {{n}}",
     "page": "Shafi {{n}}",
-    "practiceNote": "Allo taimako ne na yin bita, ba malami ba. Ku ci gaba da koyo wurin ƙwararren malami."
+    "practiceNote": "Allo taimako ne na yin bita, ba malami ba. Ku ci gaba da koyo wurin ƙwararren malami.",
+    "greeting": "Assalamu alaikum",
+    "streak": "Kwanaki a jere",
+    "streakStart": "Ku karanta shafi ɗaya yau don farawa"
   },
   "settings": {
     "title": "Saituna",

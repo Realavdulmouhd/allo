@@ -1,15 +1,12 @@
-import { View } from 'react-native';
-
-import { ComingNext } from '@/components/ComingNext';
-import { MainTopBar } from '@/components/MainTopBar';
+import { SoonCard } from '@/components/SoonCard';
+import { TabScreen } from '@/components/TabScreen';
 import { useT } from '@/i18n';
 
 export default function Hifz() {
   const { t } = useT();
   return (
-    <View style={{ flex: 1 }}>
-      <MainTopBar title={t('tabs.hifz')} />
-      <ComingNext eyebrow={t('coming.eyebrow')} title={t('tabs.hifz')} body={t('coming.hifz')} />
-    </View>
+    <TabScreen title={t('tabs.hifz')}>
+      <SoonCard icon="hifz" label={t('coming.eyebrow')} body={t('coming.hifz')} />
+    </TabScreen>
   );
 }

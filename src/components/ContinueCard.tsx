@@ -1,17 +1,18 @@
 import { useRouter } from 'expo-router';
+import type { ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { juzOfPage, surahOfPage } from '@/data/quranIndex';
+import { surahOfPage } from '@/data/quranIndex';
 import { useT } from '@/i18n';
 import { useNumber } from '@/lib/numbers';
 import { useSettings } from '@/lib/settings';
-import { radius, space, useTheme } from '@/theme';
-import { Icon } from './Icon';
+import { radius, space, touchTarget, useTheme } from '@/theme';
 import { Text } from './Text';
 
-// First launch opens Al-Fatiha. `preview` takes the first line of the page
-// once the Mushaf text ships.
-export function ContinueCard({ preview }: { preview?: string }) {
+// The last page read, or Al-Fatiha on first launch. `firstLine` is the
+// page's real first line, drawn by the Mushaf renderer once the page data
+// is on the phone.
+export function ContinueCard({ firstLine }: { firstLine?: ReactNode }) {
   const { t, language } = useT();
   const { colors } = useTheme();
   const num = useNumber();
@@ -19,46 +20,55 @@ export function ContinueCard({ preview }: { preview?: string }) {
   const lastPage = useSettings((s) => s.lastPage);
   const page = lastPage ?? 1;
   const surah = surahOfPage(page);
-  const meta = t('home.meta', { juz: num(juzOfPage(page)), page: num(page) });
+  const action = t(lastPage ? 'home.continue' : 'home.start');
+  const open = () => router.push(`/page/${page}`);
 
   return (
-    <Pressable
+    <View
       testID="continue-card"
-      accessibilityRole="button"
-      accessibilityLabel={`${t(lastPage ? 'home.continue' : 'home.start')}, ${surah.arabic}, ${meta}`}
-      onPress={() => router.push(`/page/${page}`)}
-      style={({ pressed }) => ({
+      style={{
         backgroundColor: colors.surface,
         borderRadius: radius.card,
         borderWidth: 1,
         borderColor: colors.border,
-        // The wood edge of the board.
-        borderStartWidth: 4,
-        borderStartColor: colors.icon,
         padding: space.md,
         gap: space.sm,
-        transform: [{ scale: pressed ? 0.98 : 1 }],
-      })}
+      }}
     >
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: space.sm }}>
-        <Text variant="caption" tone="accent" weight="bold" style={{ flex: 1 }}>
-          {t(lastPage ? 'home.continue' : 'home.start')}
+      <View
+        style={{ flexDirection: 'row', alignItems: 'baseline', gap: space.sm, flexWrap: 'wrap' }}
+      >
+        <Text variant="title" weight="bold">
+          {language === 'ar' ? surah.arabic : surah.latin}
         </Text>
-        <Icon name="forward" size={18} color={colors.icon} />
+        <Text tone="muted">{t('home.page', { n: num(page) })}</Text>
       </View>
-      <Text variant="headline" weight="bold" script="arabic">
-        {surah.arabic}
-      </Text>
-      {language !== 'ar' && <Text tone="muted">{surah.latin}</Text>}
-      {preview ? (
-        <Text script="arabic" variant="bodyLarge" numberOfLines={1}>
-          {preview}
+      {firstLine}
+      <Pressable
+        testID="continue-button"
+        accessibilityRole="button"
+        accessibilityLabel={`${action}, ${language === 'ar' ? surah.arabic : surah.latin}`}
+        onPress={open}
+        style={({ pressed }) => ({
+          marginTop: space.sm,
+          minHeight: touchTarget,
+          borderRadius: radius.pill,
+          backgroundColor: colors.accent,
+          alignItems: 'center',
+          justifyContent: 'center',
+          paddingHorizontal: space.md,
+          transform: [{ scale: pressed ? 0.97 : 1 }],
+        })}
+      >
+        <Text
+          weight="bold"
+          tone="onAccent"
+          maxFontSizeMultiplier={1.5}
+          style={{ textAlign: 'center' }}
+        >
+          {action}
         </Text>
-      ) : null}
-      <View style={{ height: 1, backgroundColor: colors.border, marginVertical: space.xs }} />
-      <Text variant="caption" tone="muted">
-        {meta}
-      </Text>
-    </Pressable>
+      </Pressable>
+    </View>
   );
 }

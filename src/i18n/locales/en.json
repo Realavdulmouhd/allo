@@ -14,7 +14,10 @@
     "medinan": "Medinan",
     "juz": "Juz {{n}}",
     "page": "Page {{n}}",
-    "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher."
+    "practiceNote": "Allo is a practice aid, not a sheikh. Keep learning with a qualified teacher.",
+    "greeting": "Assalamu alaikum",
+    "streak": "Days in a row",
+    "streakStart": "Read one page today to start"
   },
   "settings": {
     "title": "Settings",

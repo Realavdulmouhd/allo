@@ -59,7 +59,6 @@ export const settingsStore = createStore<SettingsState>()(
         theme,
         arabicDigits,
         haptics,
-
         reciter,
         lastPage,
       }),

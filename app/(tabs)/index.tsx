@@ -3,10 +3,12 @@ import { useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 
 import { ContinueCard } from '@/components/ContinueCard';
+import { Icon } from '@/components/Icon';
 import { MainTopBar } from '@/components/MainTopBar';
 import { NumberMark } from '@/components/NumberMark';
-import { Segmented } from '@/components/Segmented';
+import { StreakCard } from '@/components/StreakCard';
 import { Text } from '@/components/Text';
+import { UnderlineTabs } from '@/components/UnderlineTabs';
 import { JUZ, PAGE_COUNT, SURAHS, surahOfPage, type Surah } from '@/data/quranIndex';
 import { useT } from '@/i18n';
 import { useCount, useNumber } from '@/lib/numbers';
@@ -75,7 +77,7 @@ export default function Mushaf() {
 
   return (
     <View style={{ flex: 1 }}>
-      <MainTopBar title={t('tabs.mushaf')} />
+      <MainTopBar />
       <FlatList
         data={rows}
         keyExtractor={(r) => r.key}
@@ -88,13 +90,14 @@ export default function Mushaf() {
           alignSelf: 'center',
         }}
         ListHeaderComponent={
-          <View style={{ gap: space.lg, paddingTop: space.sm, paddingBottom: space.md }}>
+          <View style={{ gap: space.md, paddingBottom: space.sm }}>
+            <Text variant="display" weight="bold" accessibilityRole="header">
+              {t('home.greeting')}
+            </Text>
             <ContinueCard />
-            <View style={{ gap: space.sm }}>
-              <Text variant="caption" tone="muted" accessibilityRole="header">
-                {t('home.index')}
-              </Text>
-              <Segmented
+            <StreakCard />
+            <View style={{ paddingTop: space.md }}>
+              <UnderlineTabs
                 label={t('home.index')}
                 value={view}
                 onChange={setView}
@@ -132,6 +135,7 @@ function IndexRow({ row, onPress }: { row: Row; onPress: () => void }) {
         alignItems: 'center',
         gap: space.md,
         paddingVertical: space.sm,
+        minHeight: 64,
         borderBottomWidth: 1,
         borderBottomColor: colors.border,
         backgroundColor: pressed ? colors.raised : 'transparent',
@@ -147,10 +151,11 @@ function IndexRow({ row, onPress }: { row: Row; onPress: () => void }) {
         </Text>
       </View>
       {row.end ? (
-        <Text variant="title" tone="accent" numberOfLines={1}>
+        <Text variant="title" tone="muted" numberOfLines={1}>
           {row.end}
         </Text>
       ) : null}
+      <Icon name="forward" size={20} color={colors.textMuted} />
     </Pressable>
   );
 }

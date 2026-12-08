@@ -1,19 +1,14 @@
-import { View } from 'react-native';
-
-import { ComingNext } from '@/components/ComingNext';
-import { MainTopBar } from '@/components/MainTopBar';
+import { SoonCard } from '@/components/SoonCard';
+import { StreakCard } from '@/components/StreakCard';
+import { TabScreen } from '@/components/TabScreen';
 import { useT } from '@/i18n';
 
 export default function Progress() {
   const { t } = useT();
   return (
-    <View style={{ flex: 1 }}>
-      <MainTopBar title={t('tabs.progress')} />
-      <ComingNext
-        eyebrow={t('coming.eyebrow')}
-        title={t('tabs.progress')}
-        body={t('coming.progress')}
-      />
-    </View>
+    <TabScreen title={t('tabs.progress')}>
+      <StreakCard />
+      <SoonCard icon="progress" label={t('coming.eyebrow')} body={t('coming.progress')} />
+    </TabScreen>
   );
 }
