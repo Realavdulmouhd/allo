@@ -89,15 +89,6 @@
     "data": "Surah data",
     "dataBody": "Surah names, ayah counts and page ranges come from the Quran.com API."
   },
-  "onboarding": {
-    "language": "Choose your language",
-    "look": "Choose a look",
-    "reciter": "Choose a reciter",
-    "skip": "Skip",
-    "next": "Next",
-    "start": "Start",
-    "step": "{{n}} of {{total}}"
-  },
   "count": {
     "ayahs_one": "{{n}} ayah",
     "ayahs_other": "{{n}} ayahs",

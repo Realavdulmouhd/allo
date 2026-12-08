@@ -89,15 +89,6 @@
     "data": "Bayanan sura",
     "dataBody": "Sunayen sura, yawan ayoyi da shafuka daga API na Quran.com."
   },
-  "onboarding": {
-    "language": "Zaɓi harshenku",
-    "look": "Zaɓi salo",
-    "reciter": "Zaɓi mai karatu",
-    "skip": "Tsallake",
-    "next": "Gaba",
-    "start": "Fara",
-    "step": "{{n}} cikin {{total}}"
-  },
   "count": {
     "ayahs_one": "Aya {{n}}",
     "ayahs_other": "Ayoyi {{n}}",

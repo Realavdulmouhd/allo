@@ -89,15 +89,6 @@
     "data": "بيانات السور",
     "dataBody": "أسماء السور وعدد آياتها وصفحاتها من واجهة Quran.com البرمجية."
   },
-  "onboarding": {
-    "language": "اختر لغتك",
-    "look": "اختر المظهر",
-    "reciter": "اختر القارئ",
-    "skip": "تخطي",
-    "next": "التالي",
-    "start": "ابدأ",
-    "step": "{{n}} من {{total}}"
-  },
   "count": {
     "ayahs_zero": "{{n}} آية",
     "ayahs_one": "آية",
