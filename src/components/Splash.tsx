@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Image, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -26,7 +26,6 @@ const EASE = Easing.out(Easing.cubic);
 export function Splash() {
   const { t } = useT();
   const { colors } = useTheme();
-  const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
   const timing = splashTiming(useReducedMotion());
   const [gone, setGone] = useState(false);
@@ -52,7 +51,6 @@ export function Splash() {
   const fade = useAnimatedStyle(() => ({ opacity: layer.get() }));
 
   if (gone) return null;
-  const basmalaWidth = Math.min(width * 0.6, 420);
 
   return (
     <Animated.View
@@ -63,11 +61,11 @@ export function Splash() {
       style={[StyleSheet.absoluteFill, { backgroundColor: colors.background }, fade]}
     >
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-        <Animated.View style={basmala}>
+        <Animated.View style={[{ width: '60%', maxWidth: 420 }, basmala]}>
           <Image
             source={BASMALA}
             resizeMode="contain"
-            style={{ width: basmalaWidth, height: basmalaWidth / RATIO, tintColor: colors.text }}
+            style={{ width: '100%', aspectRatio: RATIO, tintColor: colors.text }}
           />
         </Animated.View>
       </View>
