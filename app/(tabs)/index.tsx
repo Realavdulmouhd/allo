@@ -9,7 +9,7 @@ import { Segmented } from '@/components/Segmented';
 import { Text } from '@/components/Text';
 import { JUZ, PAGE_COUNT, SURAHS, surahOfPage, type Surah } from '@/data/quranIndex';
 import { useT } from '@/i18n';
-import { useNumber } from '@/lib/numbers';
+import { useCount, useNumber } from '@/lib/numbers';
 import { contentMaxWidth, space, useTheme } from '@/theme';
 
 type View_ = 'surah' | 'juz' | 'page';
@@ -28,15 +28,12 @@ const PAGES = Array.from({ length: PAGE_COUNT }, (_, i) => i + 1);
 export default function Mushaf() {
   const { t, language } = useT();
   const num = useNumber();
+  const count = useCount();
   const router = useRouter();
   const [view, setView] = useState<View_>('surah');
 
   const surahSub = (s: Surah) =>
-    [
-      language === 'en' ? s.meaning : null,
-      t(`home.${s.place}`),
-      t('home.ayahs', { count: num(s.ayahs) }),
-    ]
+    [language === 'en' ? s.meaning : null, t(`home.${s.place}`), count('ayahs', s.ayahs)]
       .filter(Boolean)
       .join(' · ');
 

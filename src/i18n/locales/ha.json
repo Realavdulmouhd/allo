@@ -10,7 +10,6 @@
     "surahs": "Sura",
     "juzs": "Juz'i",
     "pages": "Shafi",
-    "ayahs": "Ayoyi {{count}}",
     "meccan": "Makkiya",
     "medinan": "Madaniya",
     "juz": "Juz'i {{n}}",
@@ -98,5 +97,22 @@
     "next": "Gaba",
     "start": "Fara",
     "step": "{{n}} cikin {{total}}"
+  },
+  "count": {
+    "ayahs_one": "Aya {{n}}",
+    "ayahs_other": "Ayoyi {{n}}",
+    "pages_one": "Shafi {{n}}",
+    "pages_other": "Shafuka {{n}}",
+    "juzs_one": "Juz'i {{n}}",
+    "juzs_other": "Juz'i {{n}}"
+  },
+  "week": {
+    "sat": "Asabar",
+    "sun": "Lahadi",
+    "mon": "Litinin",
+    "tue": "Talata",
+    "wed": "Laraba",
+    "thu": "Alhamis",
+    "fri": "Juma'a"
   }
 }

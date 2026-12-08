@@ -10,7 +10,6 @@
     "surahs": "Surah",
     "juzs": "Juz",
     "pages": "Page",
-    "ayahs": "{{count}} ayahs",
     "meccan": "Meccan",
     "medinan": "Medinan",
     "juz": "Juz {{n}}",
@@ -98,5 +97,22 @@
     "next": "Next",
     "start": "Start",
     "step": "{{n}} of {{total}}"
+  },
+  "count": {
+    "ayahs_one": "{{n}} ayah",
+    "ayahs_other": "{{n}} ayahs",
+    "pages_one": "{{n}} page",
+    "pages_other": "{{n}} pages",
+    "juzs_one": "{{n}} juz",
+    "juzs_other": "{{n}} juz"
+  },
+  "week": {
+    "sat": "Sat",
+    "sun": "Sun",
+    "mon": "Mon",
+    "tue": "Tue",
+    "wed": "Wed",
+    "thu": "Thu",
+    "fri": "Fri"
   }
 }

@@ -10,7 +10,6 @@
     "surahs": "السور",
     "juzs": "الأجزاء",
     "pages": "الصفحات",
-    "ayahs": "آياتها {{count}}",
     "meccan": "مكية",
     "medinan": "مدنية",
     "juz": "الجزء {{n}}",
@@ -98,5 +97,34 @@
     "next": "التالي",
     "start": "ابدأ",
     "step": "{{n}} من {{total}}"
+  },
+  "count": {
+    "ayahs_zero": "{{n}} آية",
+    "ayahs_one": "آية",
+    "ayahs_two": "آيتان",
+    "ayahs_few": "{{n}} آيات",
+    "ayahs_many": "{{n}} آية",
+    "ayahs_other": "{{n}} آية",
+    "pages_zero": "{{n}} صفحة",
+    "pages_one": "صفحة",
+    "pages_two": "صفحتان",
+    "pages_few": "{{n}} صفحات",
+    "pages_many": "{{n}} صفحة",
+    "pages_other": "{{n}} صفحة",
+    "juzs_zero": "{{n}} جزء",
+    "juzs_one": "جزء",
+    "juzs_two": "جزءان",
+    "juzs_few": "{{n}} أجزاء",
+    "juzs_many": "{{n}} جزءًا",
+    "juzs_other": "{{n}} جزء"
+  },
+  "week": {
+    "sat": "السبت",
+    "sun": "الأحد",
+    "mon": "الاثنين",
+    "tue": "الثلاثاء",
+    "wed": "الأربعاء",
+    "thu": "الخميس",
+    "fri": "الجمعة"
   }
 }
