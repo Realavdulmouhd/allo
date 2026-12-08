@@ -113,13 +113,13 @@
     "juzs_other": "Juz'i {{n}}"
   },
   "week": {
-    "sat": "Asabar",
-    "sun": "Lahadi",
-    "mon": "Litinin",
-    "tue": "Talata",
-    "wed": "Laraba",
-    "thu": "Alhamis",
-    "fri": "Juma'a"
+    "sat": "Asa",
+    "sun": "Lah",
+    "mon": "Lit",
+    "tue": "Tal",
+    "wed": "Lar",
+    "thu": "Alh",
+    "fri": "Jum"
   },
   "feedback": {
     "body": "Yadda Allo zai sanar da ku idan ya ji kuskure.",
