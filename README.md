@@ -1,6 +1,6 @@
 # Allo
 
-**Your allo, in your pocket.** · <span dir="rtl">لوحُك في جيبك</span>
+**Your allo, in your pocket.** · <span dir="rtl">لوحك في جيبك</span>
 
 Allo is a free Quran app for reading, listening and memorizing, on Android, iOS and the web. It follows your recitation word by word and shows you where you went wrong. It works offline, and your voice never leaves your phone.
 
@@ -8,7 +8,7 @@ The allo is the wooden slate that children in West Africa have used for generati
 
 <div dir="rtl">
 
-تطبيق مجاني لقراءة القرآن الكريم وسماعه وحفظه، على أندرويد وآيفون والويب. يتابع تلاوتك كلمةً كلمة وينبّهك إلى الخطأ، دون إنترنت، ولا يغادر صوتُك جهازك.
+تطبيق مجاني لقراءة القرآن الكريم والاستماع إليه وحفظه، على أندرويد وآيفون والويب. يتابع تلاوتك كلمة بكلمة وينبهك إلى أخطائك، ويعمل دون إنترنت، ولا يغادر صوتك هاتفك.
 
 </div>
 

@@ -29,7 +29,7 @@ it('asks before restarting into another direction', async () => {
   await render(<LanguagePicker />);
 
   await fireEvent.press(screen.getByText('English'));
-  expect(screen.getByText('سيعاد تشغيل التطبيق ليعرض من اليسار إلى اليمين.')).toBeOnTheScreen();
+  expect(screen.getByText('سيعاد تشغيل التطبيق لعرضه من اليسار إلى اليمين.')).toBeOnTheScreen();
   expect(settingsStore.getState().language).toBe('ar');
   expect(restartInDirectionOf).not.toHaveBeenCalled();
 
