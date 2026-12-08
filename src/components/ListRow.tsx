@@ -58,7 +58,7 @@ export function ListRow(props: Props) {
   }
 
   const value = props.value ? (
-    <Text tone="muted" numberOfLines={1} style={{ flexShrink: 1, maxWidth: '50%' }}>
+    <Text tone="muted" numberOfLines={2} style={{ flexShrink: 1, maxWidth: '50%' }}>
       {props.value}
     </Text>
   ) : null;

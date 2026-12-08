@@ -38,7 +38,7 @@ export function StreakCard({ days = 0, readOn = [], today = new Date() }: Props)
           ) : null}
         </View>
       </View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+      <View style={{ flexDirection: 'row', marginHorizontal: -space.sm }}>
         {WEEK.map((day, i) => {
           const isToday = i === todayIndex;
           const read = readOn[i] === true;
@@ -51,7 +51,7 @@ export function StreakCard({ days = 0, readOn = [], today = new Date() }: Props)
                 numberOfLines={1}
                 maxFontSizeMultiplier={1.3}
                 adjustsFontSizeToFit
-                style={{ textAlign: 'center' }}
+                style={{ textAlign: 'center', fontSize: 12 }}
               >
                 {t(`week.${day}`)}
               </Text>

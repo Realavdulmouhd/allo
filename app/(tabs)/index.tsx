@@ -133,7 +133,7 @@ function IndexRow({ row, onPress }: { row: Row; onPress: () => void }) {
       style={({ pressed }) => ({
         flexDirection: 'row',
         alignItems: 'center',
-        gap: space.md,
+        gap: space.sm,
         paddingVertical: space.sm,
         minHeight: 64,
         borderBottomWidth: 1,
@@ -151,7 +151,7 @@ function IndexRow({ row, onPress }: { row: Row; onPress: () => void }) {
         </Text>
       </View>
       {row.end ? (
-        <Text variant="title" tone="muted" numberOfLines={1}>
+        <Text variant="bodyLarge" tone="muted" numberOfLines={1}>
           {row.end}
         </Text>
       ) : null}
