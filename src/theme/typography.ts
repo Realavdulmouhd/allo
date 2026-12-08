@@ -1,5 +1,7 @@
 export type Script = 'arabic' | 'latin';
-export type TextVariant = 'caption' | 'body' | 'bodyLarge' | 'title' | 'headline' | 'display';
+export type TextVariant =
+  'caption' | 'body' | 'bodyLarge' | 'title' | 'headline' | 'display' | 'numeral';
+export type Weight = 'regular' | 'medium' | 'bold';
 
 const ARABIC = /[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]/;
 
@@ -7,38 +9,36 @@ export function scriptOf(text: string): Script {
   return ARABIC.test(text) ? 'arabic' : 'latin';
 }
 
-export const fontFamilies = {
-  arabic: { regular: 'IBMPlexSansArabic_400Regular', bold: 'IBMPlexSansArabic_600SemiBold' },
-  arabicDisplay: { regular: 'Amiri_400Regular', bold: 'Amiri_700Bold' },
-  latin: { regular: 'NotoSans_400Regular', bold: 'NotoSans_600SemiBold' },
-} as const;
-
-type Metrics = { size: number; lineHeight: number };
-
-// Arabic needs taller lines than Latin at the same size: harakat sit above
-// and below the letters and are clipped by Latin line heights.
-export const typeScale: Record<Script, Record<TextVariant, Metrics>> = {
-  latin: {
-    caption: { size: 13, lineHeight: 18 },
-    body: { size: 16, lineHeight: 24 },
-    bodyLarge: { size: 18, lineHeight: 26 },
-    title: { size: 20, lineHeight: 26 },
-    headline: { size: 26, lineHeight: 32 },
-    display: { size: 36, lineHeight: 42 },
-  },
+export const fontFamilies: Record<Script, Record<Weight, string>> = {
   arabic: {
-    caption: { size: 13, lineHeight: 22 },
-    body: { size: 16, lineHeight: 28 },
-    bodyLarge: { size: 18, lineHeight: 32 },
-    title: { size: 20, lineHeight: 34 },
-    headline: { size: 28, lineHeight: 46 },
-    display: { size: 40, lineHeight: 64 },
+    regular: 'IBMPlexSansArabic_400Regular',
+    medium: 'IBMPlexSansArabic_600SemiBold',
+    bold: 'IBMPlexSansArabic_700Bold',
   },
+  latin: { regular: 'Inter_400Regular', medium: 'Inter_600SemiBold', bold: 'Inter_700Bold' },
 };
 
-export function fontFor(script: Script, variant: TextVariant, weight: 'regular' | 'bold') {
-  if (script === 'arabic' && (variant === 'headline' || variant === 'display')) {
-    return fontFamilies.arabicDisplay[weight];
-  }
-  return fontFamilies[script][weight];
-}
+type Metrics = { size: number; lineHeight: number; tracking: number };
+
+// Rows are 17, screen titles 34, big numbers 44. Arabic needs taller lines
+// than Latin at the same size; large Latin text is tracked in slightly.
+export const typeScale: Record<Script, Record<TextVariant, Metrics>> = {
+  latin: {
+    caption: { size: 13, lineHeight: 18, tracking: 0 },
+    body: { size: 17, lineHeight: 24, tracking: 0 },
+    bodyLarge: { size: 19, lineHeight: 26, tracking: 0 },
+    title: { size: 22, lineHeight: 28, tracking: -0.2 },
+    headline: { size: 28, lineHeight: 34, tracking: -0.4 },
+    display: { size: 34, lineHeight: 40, tracking: -0.6 },
+    numeral: { size: 44, lineHeight: 50, tracking: -0.8 },
+  },
+  arabic: {
+    caption: { size: 13, lineHeight: 22, tracking: 0 },
+    body: { size: 17, lineHeight: 30, tracking: 0 },
+    bodyLarge: { size: 19, lineHeight: 32, tracking: 0 },
+    title: { size: 22, lineHeight: 36, tracking: 0 },
+    headline: { size: 28, lineHeight: 44, tracking: 0 },
+    display: { size: 34, lineHeight: 54, tracking: 0 },
+    numeral: { size: 44, lineHeight: 64, tracking: 0 },
+  },
+};

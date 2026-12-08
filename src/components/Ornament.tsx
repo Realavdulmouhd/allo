@@ -12,7 +12,7 @@ export function Ornament({ width = 120 }: { width?: number }) {
     width: 8,
     height: 8,
     borderWidth: 1,
-    borderColor: colors.gold,
+    borderColor: colors.textMuted,
   };
   return (
     <View

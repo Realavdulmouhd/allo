@@ -134,7 +134,7 @@ function IndexRow({ row, onPress }: { row: Row; onPress: () => void }) {
         paddingVertical: space.sm,
         borderBottomWidth: 1,
         borderBottomColor: colors.border,
-        backgroundColor: pressed ? colors.sunken : 'transparent',
+        backgroundColor: pressed ? colors.raised : 'transparent',
       })}
     >
       <NumberMark label={num(row.mark)} />

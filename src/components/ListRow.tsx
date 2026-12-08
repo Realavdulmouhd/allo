@@ -33,7 +33,7 @@ export function ListRow(props: Props) {
       }}
     >
       {typeof props.icon === 'string' ? (
-        <Icon name={props.icon} size={22} color={colors.accent} />
+        <Icon name={props.icon} size={22} color={colors.icon} />
       ) : (
         <Text
           tone="accent"
@@ -71,7 +71,7 @@ export function ListRow(props: Props) {
       accessibilityRole="button"
       accessibilityLabel={props.value ? `${props.label}, ${props.value}` : props.label}
       onPress={props.onPress}
-      style={({ pressed }) => ({ backgroundColor: pressed ? colors.sunken : 'transparent' })}
+      style={({ pressed }) => ({ backgroundColor: pressed ? colors.raised : 'transparent' })}
     >
       {body(
         <>

@@ -104,19 +104,19 @@ function Tab({ label, icon, focused, onPress, testID }: TabProps) {
               position: 'absolute',
               inset: 0,
               borderRadius: radius.pill,
-              backgroundColor: colors.sunken,
+              backgroundColor: colors.raised,
             },
             pill,
           ]}
         />
-        <Icon name={icon} size={22} color={focused ? colors.primary : colors.textMuted} />
+        <Icon name={icon} size={22} color={focused ? colors.accent : colors.textMuted} />
       </View>
       <Text
         variant="caption"
         weight={focused ? 'bold' : 'regular'}
         numberOfLines={1}
         maxFontSizeMultiplier={1.3}
-        style={{ color: focused ? colors.primary : colors.textMuted, textAlign: 'center' }}
+        style={{ color: focused ? colors.accent : colors.textMuted, textAlign: 'center' }}
       >
         {label}
       </Text>

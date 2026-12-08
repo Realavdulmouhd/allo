@@ -11,7 +11,7 @@ export function NumberMark({ label }: { label: string }) {
     width: 26,
     height: 26,
     borderWidth: 1,
-    borderColor: colors.gold,
+    borderColor: colors.textMuted,
     borderRadius: 3,
   };
   return (

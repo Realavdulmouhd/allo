@@ -28,8 +28,8 @@ export function RestartSheet({ target, onConfirm, onCancel }: Props) {
         accessibilityViewIsModal
         style={{
           backgroundColor: colors.surface,
-          borderTopStartRadius: radius.lg,
-          borderTopEndRadius: radius.lg,
+          borderTopStartRadius: radius.card,
+          borderTopEndRadius: radius.card,
           padding: space.lg,
           paddingBottom: space.lg + insets.bottom,
           gap: space.md,
@@ -68,11 +68,11 @@ function SheetButton({
         borderRadius: radius.md,
         alignItems: 'center',
         justifyContent: 'center',
-        backgroundColor: primary ? colors.primary : colors.sunken,
+        backgroundColor: primary ? colors.accent : colors.raised,
         transform: [{ scale: pressed ? 0.97 : 1 }],
       })}
     >
-      <Text weight="bold" tone={primary ? 'onPrimary' : 'default'}>
+      <Text weight="bold" tone={primary ? 'onAccent' : 'default'}>
         {label}
       </Text>
     </Pressable>

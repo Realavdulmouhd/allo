@@ -29,12 +29,12 @@ export function ContinueCard({ preview }: { preview?: string }) {
       onPress={() => router.push(`/page/${page}`)}
       style={({ pressed }) => ({
         backgroundColor: colors.surface,
-        borderRadius: radius.lg,
+        borderRadius: radius.card,
         borderWidth: 1,
         borderColor: colors.border,
         // The wood edge of the board.
         borderStartWidth: 4,
-        borderStartColor: colors.accent,
+        borderStartColor: colors.icon,
         padding: space.md,
         gap: space.sm,
         transform: [{ scale: pressed ? 0.98 : 1 }],
@@ -44,7 +44,7 @@ export function ContinueCard({ preview }: { preview?: string }) {
         <Text variant="caption" tone="accent" weight="bold" style={{ flex: 1 }}>
           {t(lastPage ? 'home.continue' : 'home.start')}
         </Text>
-        <Icon name="forward" size={18} color={colors.accent} />
+        <Icon name="forward" size={18} color={colors.icon} />
       </View>
       <Text variant="headline" weight="bold" script="arabic">
         {surah.arabic}

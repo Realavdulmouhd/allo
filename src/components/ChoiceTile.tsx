@@ -37,14 +37,14 @@ export function ChoiceTile({ selected, onPress, label, lang, children, testID }:
         paddingVertical: space.sm,
         borderRadius: radius.md,
         borderWidth: selected ? 2 : 1,
-        borderColor: selected ? colors.primary : colors.border,
+        borderColor: selected ? colors.accent : colors.border,
         backgroundColor: colors.surface,
         transform: [{ scale: pressed ? 0.98 : 1 }],
       })}
     >
       <View style={{ flex: 1 }}>{children}</View>
       <View style={{ width: 24, alignItems: 'center' }}>
-        {selected ? <Icon name="check" size={22} color={colors.primary} /> : null}
+        {selected ? <Icon name="check" size={22} color={colors.accent} /> : null}
       </View>
     </Pressable>
   );

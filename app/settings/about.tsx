@@ -22,7 +22,7 @@ export default function About() {
       <View
         style={{
           backgroundColor: colors.surface,
-          borderRadius: radius.lg,
+          borderRadius: radius.card,
           borderWidth: 1,
           borderColor: colors.border,
           padding: space.lg,

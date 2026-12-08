@@ -2,14 +2,9 @@
 // LICENSES.md; a test keeps the two in step.
 export const FONT_ATTRIBUTIONS = [
   { name: 'IBM Plex Sans Arabic', licence: 'SIL OFL 1.1', url: 'https://github.com/IBM/plex' },
+  { name: 'Inter', licence: 'SIL OFL 1.1', url: 'https://github.com/rsms/inter' },
   {
-    name: 'Noto Sans',
-    licence: 'SIL OFL 1.1',
-    url: 'https://github.com/notofonts/latin-greek-cyrillic',
-  },
-  { name: 'Amiri', licence: 'SIL OFL 1.1', url: 'https://github.com/aliftype/amiri' },
-  {
-    name: 'Material Symbols',
+    name: 'Material Symbols Rounded',
     licence: 'Apache-2.0',
     url: 'https://github.com/google/material-design-icons',
   },

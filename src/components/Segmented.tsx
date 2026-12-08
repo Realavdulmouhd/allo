@@ -28,7 +28,7 @@ export function Segmented<T extends string>({ label, options, value, onChange }:
       accessibilityLabel={label}
       style={{
         flexDirection: 'row',
-        backgroundColor: colors.sunken,
+        backgroundColor: colors.raised,
         borderRadius: radius.pill,
         padding: 3,
       }}

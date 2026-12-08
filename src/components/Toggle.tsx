@@ -25,9 +25,9 @@ export function Toggle({ value, onChange, label }: Props) {
         height: 28,
         borderRadius: 14,
         padding: 3,
-        backgroundColor: value ? colors.primary : colors.sunken,
+        backgroundColor: value ? colors.accent : colors.raised,
         borderWidth: 1,
-        borderColor: value ? colors.primary : colors.border,
+        borderColor: value ? colors.accent : colors.border,
         alignItems: value ? 'flex-end' : 'flex-start',
         justifyContent: 'center',
       }}
@@ -37,7 +37,7 @@ export function Toggle({ value, onChange, label }: Props) {
           width: 20,
           height: 20,
           borderRadius: 10,
-          backgroundColor: value ? colors.onPrimary : colors.surface,
+          backgroundColor: value ? colors.onAccent : colors.surface,
           borderWidth: value ? 0 : 1,
           borderColor: colors.border,
         }}
