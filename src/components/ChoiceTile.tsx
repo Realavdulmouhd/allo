@@ -14,7 +14,7 @@ type Props = {
   testID?: string;
 };
 
-// A radio choice drawn as a card: the selected one gets a green edge and a check.
+// A radio choice drawn as a card: the selected one gets an accent edge and a check.
 export function ChoiceTile({ selected, onPress, label, lang, children, testID }: Props) {
   const { colors } = useTheme();
   return (

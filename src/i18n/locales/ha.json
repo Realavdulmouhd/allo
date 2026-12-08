@@ -61,17 +61,30 @@
     "page": "Duban shafi yana zuwa, daidai da Mushafin Madina da aka buga, layi bayan layi."
   },
   "groups": {
-    "reading": "Karatu",
-    "audio": "Sauti",
-    "recitation": "Tilawa"
+    "recitation": "Karatu",
+    "listening": "Saurare",
+    "quran": "Kamannin Alƙur'ani",
+    "appearance": "Kamanni",
+    "downloads": "Saukewa",
+    "about": "Sirri da bayani"
   },
   "rows": {
     "theme": "Salo",
     "digits": "Lambobin Larabci",
     "haptics": "Girgiza idan an taɓa",
     "reciter": "Mai karatu",
-    "check": "Gyaran tilawa",
-    "about": "Game da Allo"
+    "feedback": "Sanarwar kuskure",
+    "mode": "Yanayin karatu",
+    "hide": "Ɓoye ayoyi",
+    "speed": "Saurin sauti",
+    "repeat": "Maimaitawa",
+    "layout": "Tsarin Mushafi",
+    "tajweed": "Launukan tajwidi",
+    "fontSize": "Girman rubutu",
+    "recitations": "Karatuttuka",
+    "pageFonts": "Rubutun shafuka",
+    "translations": "Fassarori",
+    "privacy": "Sirri"
   },
   "reciter": {
     "murattal": "Murattal",
@@ -107,5 +120,15 @@
     "wed": "Laraba",
     "thu": "Alhamis",
     "fri": "Juma'a"
+  },
+  "feedback": {
+    "body": "Yadda Allo zai sanar da ku idan ya ji kuskure.",
+    "vibration": "Girgiza",
+    "sound": "Sauti",
+    "both": "Sauti da girgiza",
+    "none": "A kashe"
+  },
+  "mic": {
+    "why": "Allo yana saurare a wayarku don bin karatunku. Muryarku ba ta barin na'urarku."
   }
 }

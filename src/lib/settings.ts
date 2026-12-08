@@ -9,6 +9,7 @@ import type { ThemeName } from '@/theme/tokens';
 import { kvStorage } from './storage';
 
 export type ThemeChoice = ThemeName | 'system';
+export type MistakeFeedback = 'vibration' | 'sound' | 'both' | 'none';
 
 type Saved = {
   language: Language;
@@ -17,6 +18,8 @@ type Saved = {
   arabicDigits: boolean;
   haptics: boolean;
   reciter: ReciterId;
+  // How the app tells the reader it heard a mistake while they recite.
+  mistakeFeedback: MistakeFeedback;
   // Last page opened in the Mushaf; null until the reader opens one.
   lastPage: number | null;
 };
@@ -33,6 +36,7 @@ const defaults: Saved = {
   arabicDigits: true,
   haptics: true,
   reciter: DEFAULT_RECITER,
+  mistakeFeedback: 'vibration',
   lastPage: null,
 };
 
@@ -54,12 +58,21 @@ export const settingsStore = createStore<SettingsState>()(
         return rest as SettingsState;
       },
       storage: createJSONStorage(() => kvStorage),
-      partialize: ({ language, theme, arabicDigits, haptics, reciter, lastPage }) => ({
+      partialize: ({
         language,
         theme,
         arabicDigits,
         haptics,
         reciter,
+        mistakeFeedback,
+        lastPage,
+      }) => ({
+        language,
+        theme,
+        arabicDigits,
+        haptics,
+        reciter,
+        mistakeFeedback,
         lastPage,
       }),
     },

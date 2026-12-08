@@ -61,17 +61,30 @@
     "page": "The page view arrives next, matching the printed Madani mushaf line for line."
   },
   "groups": {
-    "reading": "Reading",
-    "audio": "Audio",
-    "recitation": "Recitation"
+    "recitation": "Recitation",
+    "listening": "Listening",
+    "quran": "Quran appearance",
+    "appearance": "Appearance",
+    "downloads": "Downloads",
+    "about": "Privacy and about"
   },
   "rows": {
     "theme": "Look",
     "digits": "Arabic-Indic digits",
     "haptics": "Touch feedback",
     "reciter": "Reciter",
-    "check": "Recitation checking",
-    "about": "About Allo"
+    "feedback": "Mistake feedback",
+    "mode": "Recitation mode",
+    "hide": "Hide ayahs",
+    "speed": "Playback speed",
+    "repeat": "Repeat",
+    "layout": "Mushaf layout",
+    "tajweed": "Tajweed colours",
+    "fontSize": "Font size",
+    "recitations": "Recitations",
+    "pageFonts": "Page fonts",
+    "translations": "Translations",
+    "privacy": "Privacy"
   },
   "reciter": {
     "murattal": "Murattal",
@@ -107,5 +120,15 @@
     "wed": "Wed",
     "thu": "Thu",
     "fri": "Fri"
+  },
+  "feedback": {
+    "body": "How Allo tells you it heard a mistake.",
+    "vibration": "Vibration",
+    "sound": "Sound",
+    "both": "Sound and vibration",
+    "none": "Off"
+  },
+  "mic": {
+    "why": "Allo listens on your phone to follow your recitation. Your voice never leaves your device."
   }
 }
