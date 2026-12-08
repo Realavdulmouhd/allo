@@ -30,6 +30,7 @@ export default function RootLayout() {
     Inter_400Regular,
     Inter_600SemiBold,
     Inter_700Bold,
+    AlloIcons: require('../assets/fonts/AlloIcons.ttf'),
   });
 
   useEffect(() => {
